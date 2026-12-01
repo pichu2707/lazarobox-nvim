@@ -1,26 +1,5 @@
-return {
-	"folke/snacks.nvim",
-	-- commit = "bc0630e", -- Descomenta esta línea si usas Neovim < 0.10
-	priority = 1000,
-	lazy = false,
-	init = function()
-		-- Lobo del dashboard en cian neón, como la portada de lazarobox-img
-		local function wolf_hl()
-			vim.api.nvim_set_hl(0, "SnacksDashboardHeader", { fg = "#00E5E5" })
-		end
-		wolf_hl()
-		vim.api.nvim_create_autocmd("ColorScheme", {
-			group = vim.api.nvim_create_augroup("lazarobox_dashboard_hl", { clear = true }),
-			callback = wolf_hl,
-		})
-	end,
-	---@type snacks.Config
-	opts = {
-		bigfile = { enabled = true },
-		dashboard = {
-			enabled = true,
-			preset = {
-				header = [[
+-- Lobo grande (desde la portada de lazarobox-img) y logo de marca
+local wolf_big = [[
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠶⠶⠦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⣏⣍⣻⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡟⣀⣤⣄⡋⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣶⡛⣻⣷⣆⣀⡀⠀⠀⠀⠀⠀⠀⢀⡗⣶⣿⣓⡛⣿⣆⡷⣶⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -43,18 +22,90 @@ return {
 ⠀⠀⠀⠶⣦⠆⠿⠿⣿⣿⣿⡿⢟⣉⣴⠶⠏⠉⠀⠐⠴⣀⣀⣀⡖⣿⣶⣿⠁⣶⣿⣿⠆⠀⣀⠀⠃⠀⡀⡂⡖⠀⠃⠀⡆⠀⠂⡗⠇⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠁⢶⣤⣤⣤⣶⠶⠟⠉⠀⠀⠀⠀⠀⠀⠈⠩⣿⡏⣿⣿⠏⠉⡤⡏⠯⠏⠀⢀⠭⠀⠀⠄⠍⠏⠍⠀⠀⠠⠅⠀⡿⠅⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⡟⣟⡛⣿⠀⣾⡟⠁⠁⠀⡀⠋⠀⠀⡍⡏⠁⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠒⠒⠃⠀⠃⠀⠀⠀⠀⠂⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠒⠒⠃⠀⠃⠀⠀⠀⠀⠂⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀]]
 
-        ██╗     ███████╗██████╗  ██████╗ ██╗  ██╗
-        ██║     ╚══███╔╝██╔══██╗██╔═══██╗╚██╗██╔╝
-        ██║       ███╔╝ ██████╔╝██║   ██║ ╚███╔╝ 
-        ██║      ███╔╝  ██╔══██╗██║   ██║ ██╔██╗ 
-        ███████╗███████╗██████╔╝╚██████╔╝██╔╝ ██╗
-        ╚══════╝╚══════╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝
-  
-                LazaroBox.nvim
-               Signal over noise.
-       ]],
+local logo = [[
+██╗     ███████╗██████╗  ██████╗ ██╗  ██╗
+██║     ╚══███╔╝██╔══██╗██╔═══██╗╚██╗██╔╝
+██║       ███╔╝ ██████╔╝██║   ██║ ╚███╔╝ 
+██║      ███╔╝  ██╔══██╗██║   ██║ ██╔██╗ 
+███████╗███████╗██████╔╝╚██████╔╝██╔╝ ██╗
+╚══════╝╚══════╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝
+
+LazaroBox.nvim · Signal over noise.]]
+
+-- Lobo compacto para ventanas estrechas o bajas (p. ej. un pane de 98x32)
+local wolf_small = [[
+⠀⠀⠀⠀⠀⠀⡶⣤⡀⠀⠀⠀⠀⠀⠀⠀⢰⠒⠲⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠈⣿⣿⣻⣶⣤⡀⠀⠀⠀⢰⣷⣿⠻⣮⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢿⣿⣿⣝⠉⣉⣷⡶⢄⣿⣿⣏⠀⠘⣿⣟⡻⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⡟⣛⣴⠟⠋⠀⠠⠊⠿⣿⣷⠀⠀⣸⣿⣗⠘⢿⣷⣦⠄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢈⣼⠟⠁⠀⠀⠀⠀⠒⢄⡉⠁⢴⣶⣯⣿⠟⡇⠀⠻⣿⡿⢶⠄⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢠⡿⠁⠀⠀⠀⡶⠶⠀⠀⠀⠛⢶⣄⠈⠛⠿⠃⠃⠀⠀⠻⢿⣿⣷⣤⣄⡀⠀
+⠀⠀⠀⠀⠀⡿⣷⠀⢠⣿⣯⠤⠤⠤⠀⠀⠀⠒⠈⠙⠦⣄⠈⠀⠀⠀⢁⡂⠐⢷⣤⣄⠀⠀
+⠀⠀⠀⠀⠀⣷⡙⠀⣨⡟⠁⢶⣴⣶⠄⢀⡀⠀⠀⠠⢤⡶⣷⣄⠀⠀⠀⠙⣆⡈⠛⢿⡇⠀
+⠀⠀⠀⠀⣠⡞⣥⠆⠁⣴⣿⠛⢛⣁⣴⣿⣿⣿⣶⠤⣄⣿⣦⣝⠧⠀⠀⠀⠈⠿⣶⣄⠉⠂
+⠀⠀⣠⠖⠃⣠⣾⣾⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠆⢻⣿⣆⠙⠒⠂⠠⠈⠷⣆⠈⠻⢇⠀
+⢠⣾⣍⠙⣿⣿⣿⣿⣿⣿⡿⠟⣻⣿⣿⣿⡿⠲⣤⣴⡌⢻⡏⠀⢀⣄⢸⡄⠀⠉⠻⠆⠀⠀
+⠈⢂⣀⣶⣿⣿⣿⣿⢟⣫⠶⠛⡉⠁⢈⣿⣿⢎⣽⡟⠋⠀⠇⠀⡘⠻⠘⠁⢸⡗⠀⠀⠀⠀
+⠀⠀⠈⠰⠤⠭⠿⠟⠉⠀⠀⠀⠈⣿⣿⣿⠋⣼⠟⠁⡈⠀⣀⡛⠁⠀⠈⠀⡏⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠧⠏⠘⠁⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+
+LazaroBox.nvim · Signal over noise.]]
+
+-- Dos columnas solo si caben en la ventana del dashboard (no en toda la
+-- terminal): el lobo grande + logo ocupan ~34 líneas y cada panel 60 columnas
+local function dashboard_size()
+	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+		if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "snacks_dashboard" then
+			return vim.api.nvim_win_get_width(win), vim.api.nvim_win_get_height(win)
+		end
+	end
+	return vim.o.columns, vim.o.lines - 3 -- antes de crear la ventana: descuenta barras
+end
+-- Ancho: dos columnas (60 + 60 + separación)
+local function wide()
+	local width = dashboard_size()
+	return width >= 124
+end
+-- Alto: el logo cabe debajo del lobo (~34 líneas); si no, sube a la columna derecha
+local function tall()
+	local _, height = dashboard_size()
+	return height >= 36
+end
+local function wide_tall()
+	return wide() and tall()
+end
+local function wide_short()
+	return wide() and not tall()
+end
+local function narrow()
+	return not wide()
+end
+
+return {
+	"folke/snacks.nvim",
+	-- commit = "bc0630e", -- Descomenta esta línea si usas Neovim < 0.10
+	priority = 1000,
+	lazy = false,
+	init = function()
+		-- Lobo del dashboard en cian neón, como la portada de lazarobox-img
+		local function wolf_hl()
+			vim.api.nvim_set_hl(0, "SnacksDashboardHeader", { fg = "#00E5E5" })
+		end
+		wolf_hl()
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			group = vim.api.nvim_create_augroup("lazarobox_dashboard_hl", { clear = true }),
+			callback = wolf_hl,
+		})
+	end,
+	---@type snacks.Config
+	opts = {
+		bigfile = { enabled = true },
+		dashboard = {
+			enabled = true,
+			preset = {
+				header = wolf_big .. "\n\n" .. logo,
 				keys = {
 					{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.picker.files()" },
 					{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
@@ -80,11 +131,17 @@ return {
 				},
 			},
 			sections = {
-				{ section = "header" },
-				{ section = "keys", gap = 1, padding = 1 },
-				{ section = "recent_files", limit = 5, padding = 1, title = "Recent Files", icon = " " },
-				{ section = "projects", limit = 5, padding = 1, title = "Projects", icon = " " },
-				{ section = "startup" },
+				-- Ancho: lobo grande a la izquierda; el logo va debajo si hay altura
+				{ header = wolf_big, pane = 1, padding = 1, enabled = wide },
+				{ header = logo, pane = 1, padding = 1, enabled = wide_tall },
+				-- Ancho pero bajo: el logo encabeza la columna derecha
+				{ header = logo, pane = 2, padding = 1, enabled = wide_short },
+				-- Estrecho: lobo compacto y los accesos debajo
+				{ header = wolf_small, padding = 1, enabled = narrow },
+				{ section = "keys", pane = 2, gap = 0, padding = 1 },
+				{ pane = 2, section = "recent_files", limit = 5, padding = 1, title = "Recent Files", icon = " ", enabled = wide },
+				{ pane = 2, section = "projects", limit = 5, padding = 1, title = "Projects", icon = " ", enabled = wide_tall },
+				{ pane = 2, section = "startup", enabled = wide_tall },
 			},
 		},
 		explorer = { enabled = true },
