@@ -115,6 +115,16 @@ return {
 				local map = function(lhs, rhs, desc)
 					vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
 				end
+
+				-- Inlay hints (tipos inferidos, nombres de parámetros) en todo LSP que los soporte
+				if client:supports_method("textDocument/inlayHint", args.buf) then
+					vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+					map("<leader>lh", function()
+						local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf })
+						vim.lsp.inlay_hint.enable(not enabled, { bufnr = args.buf })
+					end, "LSP: toggle inlay hints")
+				end
+
 				if client.name == "ts_ls" then
 					map("<leader>ci", source_action("source.addMissingImports.ts"), "TS: add missing imports")
 					map("<leader>cO", source_action("source.organizeImports.ts"), "TS: organize imports")

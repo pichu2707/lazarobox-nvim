@@ -26,20 +26,34 @@ return {
       end,
     }
 
+    -- En proyectos con Biome no se ejecuta eslint_d: Biome ya hace de linter
+    local function uses_biome()
+      local name = vim.api.nvim_buf_get_name(0)
+      if name == '' then
+        return false
+      end
+      return vim.fs.find({ 'biome.json', 'biome.jsonc' }, { path = name, upward = true })[1] ~= nil
+    end
+
+    local function run_lint()
+      local skip_eslint = uses_biome()
+      lint.try_lint(nil, {
+        filter = function(linter)
+          return not (skip_eslint and linter.name == 'eslint_d')
+        end,
+      })
+    end
+
     -- Auto-lint on save y otros eventos
     local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
 
     vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
       group = lint_augroup,
-      callback = function()
-        lint.try_lint()
-      end,
+      callback = run_lint,
     })
 
     -- Keymaps
-    vim.keymap.set('n', '<leader>ll', function()
-      lint.try_lint()
-    end, { desc = 'Trigger linting for current file' })
+    vim.keymap.set('n', '<leader>ll', run_lint, { desc = 'Trigger linting for current file' })
 
     vim.keymap.set('n', '<leader>li', function()
       local linters = require('lint').get_running()
