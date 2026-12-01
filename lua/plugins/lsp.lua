@@ -70,6 +70,8 @@ return {
 			settings = {
 				basedpyright = {
 					analysis = { autoImportCompletions = true },
+					-- Ruff es el único proveedor de organize imports
+					disableOrganizeImports = true,
 				},
 			},
 		})
@@ -99,6 +101,7 @@ return {
 			"cssls",
 			"html",
 			"basedpyright",
+			"ruff",
 			"astro",
 			"sqlls",
 			"markdown_oxide",
@@ -129,8 +132,11 @@ return {
 					map("<leader>ci", source_action("source.addMissingImports.ts"), "TS: add missing imports")
 					map("<leader>cO", source_action("source.organizeImports.ts"), "TS: organize imports")
 					map("<leader>cu", source_action("source.removeUnused.ts"), "TS: remove unused")
-				elseif client.name == "basedpyright" then
-					map("<leader>cO", source_action("source.organizeImports"), "Python: organize imports")
+				elseif client.name == "ruff" then
+					-- basedpyright se queda con el hover
+					client.server_capabilities.hoverProvider = false
+					map("<leader>cO", source_action("source.organizeImports.ruff"), "Python: organize imports (ruff)")
+					map("<leader>cx", source_action("source.fixAll.ruff"), "Python: ruff fix all")
 				end
 			end,
 		})

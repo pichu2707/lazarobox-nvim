@@ -20,7 +20,7 @@ return {
 				scss = { "prettier" },
 				markdown = { "prettier" },
 				yaml = { "prettier" },
-				python = { "black", "isort" },
+				python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
 				lua = { "stylua" },
 				sql = { "sql-formatter" },
 			},
@@ -50,7 +50,7 @@ return {
 			-- Formato automático al guardar
 			format_on_save = {
 				-- Timeout en milisegundos
-				timeout_ms = 500,
+				timeout_ms = 1000,
 				-- Si true, usará todos los formatters disponibles
 				-- Si false, solo el primero que funcione
 				lsp_fallback = true,

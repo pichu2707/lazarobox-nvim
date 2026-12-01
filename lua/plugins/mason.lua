@@ -33,8 +33,7 @@ return {
 					-- Formatters
 					"biome", -- JS/TS/JSON
 					"prettier", -- JS/TS/HTML/CSS/JSON/etc
-					"black", -- Python
-					"isort", -- Python imports
+					"ruff", -- Python (LSP + lint + format)
 					"basedpyright",
 					"stylua", -- Lua
 					"sql-formatter", -- SQL
@@ -43,7 +42,6 @@ return {
 					-- Linters
 					"eslint_d", -- JS/TS
 					"eslint-lsp",
-					"pylint", -- Python
 					"jsonlint", -- JSON
 					"sqlfluff", -- SQL
 				},
