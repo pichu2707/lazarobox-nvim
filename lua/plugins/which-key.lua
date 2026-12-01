@@ -32,6 +32,7 @@ return {
 			{ "<leader>R", group = "Rust" },
 			{ "<leader>s", group = "Search" },
 			{ "<leader>t", group = "Terminal" },
+			{ "<leader>T", group = "Tests" },
 			{ "<leader>w", group = "Windows" },
 		})
 	end,
