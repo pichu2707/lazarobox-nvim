@@ -65,10 +65,15 @@ return {
 			capabilities = capabilities,
 		})
 
-		-- Python (pyright). El intérprete (.venv) se configura por proyecto en
+		-- Python (basedpyright). El intérprete (.venv) se configura por proyecto en
 		-- pyproject.toml -> [tool.pyright] venvPath/venv, así ve Django y django-stubs.
-		lspconfig.pyright.setup({
+		lspconfig.basedpyright.setup({
 			capabilities = capabilities,
+			settings = {
+				basedpyright = {
+					analysis = { autoImportCompletions = true },
+				},
+			},
 		})
 
 		-- Astro con protección contra crashes

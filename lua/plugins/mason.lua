@@ -35,13 +35,14 @@ return {
 					"prettier", -- JS/TS/HTML/CSS/JSON/etc
 					"black", -- Python
 					"isort", -- Python imports
-					"pyright",
+					"basedpyright",
 					"stylua", -- Lua
 					"sql-formatter", -- SQL
 					"djlint", -- Django/Jinja templates
 
 					-- Linters
 					"eslint_d", -- JS/TS
+					"eslint-lsp",
 					"pylint", -- Python
 					"jsonlint", -- JSON
 					"sqlfluff", -- SQL
