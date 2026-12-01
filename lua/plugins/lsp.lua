@@ -95,7 +95,6 @@ return {
 		-- jdtls se inicia desde lua/plugins/jdtls.lua (no habilitar aquí)
 		vim.lsp.enable({
 			"ts_ls",
-			"eslint",
 			"emmet_language_server",
 			"cssls",
 			"html",
