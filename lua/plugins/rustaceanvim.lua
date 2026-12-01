@@ -36,6 +36,9 @@ return {
 						vim.cmd("terminal " .. command)
 					end
 
+					map("<leader>ca", function()
+						vim.cmd.RustLsp("codeAction")
+					end, "Rust: code action")
 					map("<leader>Rd", vim.diagnostic.open_float, "Rust: show diagnostic")
 					map("<leader>Rj", vim.diagnostic.goto_next, "Rust: next diagnostic")
 					map("<leader>Rk", vim.diagnostic.goto_prev, "Rust: previous diagnostic")
@@ -65,6 +68,13 @@ return {
 					["rust-analyzer"] = {
 						cargo = {
 							allFeatures = true,
+						},
+						imports = {
+							granularity = { group = "module" },
+							prefix = "self",
+						},
+						completion = {
+							autoimport = { enable = true },
 						},
 						checkOnSave = true,
 						check = {

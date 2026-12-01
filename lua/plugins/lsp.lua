@@ -4,7 +4,6 @@ return {
 		"saghen/blink.cmp",
 	},
 	config = function()
-		local lspconfig = require("lspconfig")
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 		-- Configuración de diagnósticos
@@ -26,11 +25,22 @@ return {
 			severity_sort = true,
 		})
 
+		-- Capacidades de blink para todos los servidores
+		vim.lsp.config("*", { capabilities = capabilities })
+
+		-- Code action por tipo (apply = true aplica sin menú)
+		local function source_action(kind)
+			return function()
+				vim.lsp.buf.code_action({ context = { only = { kind }, diagnostics = {} }, apply = true })
+			end
+		end
+
 		-- TypeScript/React
-		lspconfig.ts_ls.setup({
-			capabilities = capabilities,
+		vim.lsp.config("ts_ls", {
 			init_options = {
 				preferences = {
+					includeCompletionsForModuleExports = true,
+					includeCompletionsWithInsertText = true,
 					includeInlayParameterNameHints = "all",
 					includeInlayParameterNameHintsWhenArgumentMatchesName = false,
 					includeInlayFunctionParameterTypeHints = true,
@@ -43,8 +53,7 @@ return {
 		})
 
 		-- Emmet para JSX/TSX
-		lspconfig.emmet_language_server.setup({
-			capabilities = capabilities,
+		vim.lsp.config("emmet_language_server", {
 			filetypes = {
 				"css",
 				"html",
@@ -55,20 +64,9 @@ return {
 			},
 		})
 
-		-- CSS
-		lspconfig.cssls.setup({
-			capabilities = capabilities,
-		})
-
-		-- HTML
-		lspconfig.html.setup({
-			capabilities = capabilities,
-		})
-
 		-- Python (basedpyright). El intérprete (.venv) se configura por proyecto en
 		-- pyproject.toml -> [tool.pyright] venvPath/venv, así ve Django y django-stubs.
-		lspconfig.basedpyright.setup({
-			capabilities = capabilities,
+		vim.lsp.config("basedpyright", {
 			settings = {
 				basedpyright = {
 					analysis = { autoImportCompletions = true },
@@ -77,30 +75,55 @@ return {
 		})
 
 		-- Astro con protección contra crashes
-		lspconfig.astro.setup({
-			capabilities = capabilities,
+		vim.lsp.config("astro", {
 			-- Solo activar en proyectos que realmente usan Astro
-			root_dir = function(fname)
-				return lspconfig.util.root_pattern("astro.config.mjs", "astro.config.js", "astro.config.ts")(fname)
+			root_dir = function(bufnr, on_dir)
+				local root = vim.fs.root(bufnr, { "astro.config.mjs", "astro.config.js", "astro.config.ts" })
+				if root then
+					on_dir(root)
+				end
 			end,
-			-- Configurar manejo de errores
 			on_attach = function(client, bufnr)
 				-- Si el LSP crashea, no reintentar automáticamente
-				if client.is_stopped() then
+				if client:is_stopped() then
 					print("Astro LSP stopped due to error - check :messages")
 					return
 				end
 			end,
 		})
 
-		-- SQL
-		lspconfig.sqlls.setup({
-			capabilities = capabilities,
+		-- jdtls se inicia desde lua/plugins/jdtls.lua (no habilitar aquí)
+		vim.lsp.enable({
+			"ts_ls",
+			"eslint",
+			"emmet_language_server",
+			"cssls",
+			"html",
+			"basedpyright",
+			"astro",
+			"sqlls",
+			"markdown_oxide",
 		})
 
-		-- Markdown
-		lspconfig.markdown_oxide.setup({
-			capabilities = capabilities,
+		-- Keymaps de imports por servidor
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = vim.api.nvim_create_augroup("lsp_import_actions", { clear = true }),
+			callback = function(args)
+				local client = vim.lsp.get_client_by_id(args.data.client_id)
+				if not client then
+					return
+				end
+				local map = function(lhs, rhs, desc)
+					vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+				end
+				if client.name == "ts_ls" then
+					map("<leader>ci", source_action("source.addMissingImports.ts"), "TS: add missing imports")
+					map("<leader>cO", source_action("source.organizeImports.ts"), "TS: organize imports")
+					map("<leader>cu", source_action("source.removeUnused.ts"), "TS: remove unused")
+				elseif client.name == "basedpyright" then
+					map("<leader>cO", source_action("source.organizeImports"), "Python: organize imports")
+				end
+			end,
 		})
 	end,
 }

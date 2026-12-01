@@ -21,12 +21,12 @@ return {
 				ensure_installed = {
 					-- LSP Servers
 					"typescript-language-server", -- ts_ls
-					"python-lsp-server", -- pylsp
 					"stylua",
 					"html-lsp", -- html
 					"css-lsp", -- cssls
 					"emmet-language-server", -- emmet_language_server
 					"sqlls", -- SQL LSP
+					"jdtls", -- Java
 					"astro-language-server", -- astro
 					"tailwindcss-language-server", -- Tailwind CSS
 
