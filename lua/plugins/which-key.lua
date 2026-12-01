@@ -34,6 +34,7 @@ return {
 			{ "<leader>t", group = "Terminal" },
 			{ "<leader>T", group = "Tests" },
 			{ "<leader>w", group = "Windows" },
+			{ "<leader>z", group = "LazaroBox" },
 		})
 	end,
 }

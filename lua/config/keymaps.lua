@@ -296,3 +296,6 @@ vim.keymap.set("n", "<leader>b2", "<cmd>LualineBuffersJump 2<CR>", { desc = "Buf
 vim.keymap.set("n", "<leader>b3", "<cmd>LualineBuffersJump 3<CR>", { desc = "Buffer: Go to 3" })
 vim.keymap.set("n", "<leader>b4", "<cmd>LualineBuffersJump 4<CR>", { desc = "Buffer: Go to 4" })
 vim.keymap.set("n", "<leader>b5", "<cmd>LualineBuffersJump 5<CR>", { desc = "Buffer: Go to 5" })
+
+-- Atajos de contexto del ecosistema LazaroBox (lazarobox-img, lazarobox-ascii)
+require("lazarobox.tools").setup()
