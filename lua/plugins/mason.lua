@@ -8,8 +8,9 @@ return {
 			},
 		},
 		config = function(_, opts)
-			-- Force Mason to use system Python instead of uv's Python
-			vim.env.PATH = "/usr/bin:" .. vim.env.PATH
+			-- Force Mason to use system Python instead of uv's Python, without
+			-- shadowing user toolchains (cargo, node...) with /usr/bin
+			require("lazarobox.python_shim").setup()
 			require("mason").setup(opts)
 		end,
 	},

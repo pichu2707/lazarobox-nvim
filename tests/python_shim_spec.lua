@@ -1,0 +1,43 @@
+local shim = require("lazarobox.python_shim")
+
+describe("python_shim.prepend", function()
+	it("puts only the shim dir in front of PATH", function()
+		assert_eq("/shim:/home/u/.cargo/bin:/usr/bin", shim.prepend("/home/u/.cargo/bin:/usr/bin", "/shim"))
+	end)
+
+	it("does not move /usr/bin ahead of user toolchains", function()
+		local path = shim.prepend("/home/u/.cargo/bin:/usr/bin", "/shim")
+		assert_eq(true, path:find("/home/u/.cargo/bin", 1, true) < path:find("/usr/bin", 1, true))
+	end)
+
+	it("is idempotent when the shim dir is already first", function()
+		assert_eq("/shim:/usr/bin", shim.prepend("/shim:/usr/bin", "/shim"))
+	end)
+
+	it("handles an empty PATH", function()
+		assert_eq("/shim", shim.prepend("", "/shim"))
+	end)
+end)
+
+describe("python_shim.ensure", function()
+	it("links python3 and python to the system interpreter", function()
+		local dir = vim.fn.tempname()
+		local fake_python = vim.fn.tempname()
+		vim.fn.writefile({}, fake_python)
+		assert_eq(true, shim.ensure(dir, fake_python))
+		assert_eq(fake_python, vim.uv.fs_readlink(dir .. "/python3"))
+		assert_eq(fake_python, vim.uv.fs_readlink(dir .. "/python"))
+	end)
+
+	it("is idempotent when the links already exist", function()
+		local dir = vim.fn.tempname()
+		local fake_python = vim.fn.tempname()
+		vim.fn.writefile({}, fake_python)
+		shim.ensure(dir, fake_python)
+		assert_eq(true, shim.ensure(dir, fake_python))
+	end)
+
+	it("returns false when the system interpreter does not exist", function()
+		assert_eq(false, shim.ensure(vim.fn.tempname(), "/nonexistent/python3"))
+	end)
+end)
