@@ -18,6 +18,22 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 
 ---
 
+## 🆕 What's new in v3.7.0
+
+<p align="center">
+    <img src="./lazarobox-demo.gif" alt="LazaroBox.nvim v3.7.0 demo: dashboard, ruff, neotest for Python, Rust and TypeScript, LazaroBox tools"/>
+</p>
+
+| Version | Feature | How to use it |
+| ------- | ------- | ------------- |
+| v3.4.0 | **neotest** with Python, Rust, Vitest, Jest and Java adapters | `<leader>T` group: `Tt` nearest, `Tf` file, `Ta` all, `Ts` summary, `Td` debug |
+| v3.4.0 | **ruff** replaces black, isort and pylint (LSP, lint and format on save) | Save a Python file; `<leader>cO` organize imports, `<leader>cx` fix all |
+| v3.5.0 | Higher-resolution **neon wolf** mascot on the dashboard | Open Neovim with no file |
+| v3.6.0 | **Adaptive dashboard**: the layout follows the dashboard window size, not the terminal | Split or resize the dashboard window |
+| v3.7.0 | **LazaroBox context keymaps** for `lazarobox-img` and `lazarobox-ascii` | `<leader>zi` optimize image, `<leader>zI` with options, `<leader>za` insert ASCII art |
+
+---
+
 ## 🚀 Quick Start
 
 One command installs the Nerd Font, the external tools the config needs, and links
