@@ -18,7 +18,7 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 
 ---
 
-## 🆕 What's new in v3.7.0
+## 🆕 What's new in v3.8.0
 
 <p align="center">
     <img src="./lazarobox-demo.gif" alt="LazaroBox.nvim v3.7.0 demo: dashboard, ruff, neotest for Python, Rust and TypeScript, LazaroBox tools"/>
@@ -31,6 +31,8 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 | v3.5.0 | Higher-resolution **neon wolf** mascot on the dashboard | Open Neovim with no file |
 | v3.6.0 | **Adaptive dashboard**: the layout follows the dashboard window size, not the terminal | Split or resize the dashboard window |
 | v3.7.0 | **LazaroBox context keymaps** for `lazarobox-img` and `lazarobox-ascii` | `<leader>zi` optimize image, `<leader>zI` with options, `<leader>za` insert ASCII art |
+| v3.7.1 | **Mason PATH fix**: Neovim no longer puts `/usr/bin` first, so your own toolchains (rustup `cargo`, nvm `node`…) win again; only `python`/`python3` stay pinned to the system interpreter for Mason | Nothing to do: run Rust tests or tools from Neovim and they use your versions |
+| v3.8.0 | **todo-comments.nvim**: annotated comments highlighted by urgency with the LazaroBox palette (`URGENT`/`FIX`/`BUG` rose, `WARN`/`HACK` yellow, `TODO` blue, `NOTE`/`INFO` mint, `PERF` violet, `TEST` orchid) | Write `-- URGENT: …` in a comment; `]t`/`[t` jump, `<leader>ft` find all, `<leader>fT` urgent only |
 
 ---
 
