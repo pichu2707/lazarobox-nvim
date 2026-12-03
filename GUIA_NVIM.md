@@ -355,6 +355,37 @@ return {
 
 ---
 
+## Comentarios TODO por Colores (todo-comments.nvim)
+
+Escribe una palabra clave seguida de `:` dentro de un comentario y se resalta
+con un color segun su urgencia, usando la paleta lazarobox:
+
+```lua
+-- URGENT: se cae en produccion si la lista esta vacia
+-- WARN: esta funcion no es thread-safe
+-- TODO: extraer a un modulo propio
+-- INFO: el endpoint devuelve fechas en UTC
+```
+
+| Palabra clave | Color | Uso |
+|---|---|---|
+| `URGENT`, `FIX`, `FIXME`, `BUG`, `ISSUE` | Rosa | Urgente |
+| `WARN`, `WARNING`, `HACK`, `XXX` | Amarillo | Aviso |
+| `TODO` | Azul | Pendiente |
+| `NOTE`, `INFO` | Menta | Informacion |
+| `PERF`, `OPTIM`, `OPTIMIZE` | Violeta | Rendimiento |
+| `TEST`, `TESTING`, `PASSED`, `FAILED` | Orquidea | Tests |
+
+| Atajo | Accion |
+|---|---|
+| `]t` / `[t` | Saltar al siguiente / anterior comentario marcado |
+| `<leader>ft` | Buscar todos los comentarios marcados (Telescope) |
+| `<leader>fT` | Buscar solo los urgentes (`URGENT`, `FIX`, `FIXME`, `BUG`) |
+
+Configuracion en `lua/plugins/todo-comments.lua`.
+
+---
+
 ## Tips y Trucos
 
 ### Ver que plugins estan cargados
