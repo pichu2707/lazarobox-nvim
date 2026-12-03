@@ -34,6 +34,12 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 | v3.7.1 | **Mason PATH fix**: Neovim no longer puts `/usr/bin` first, so your own toolchains (rustup `cargo`, nvm `node`…) win again; only `python`/`python3` stay pinned to the system interpreter for Mason | Nothing to do: run Rust tests or tools from Neovim and they use your versions |
 | v3.8.0 | **todo-comments.nvim**: annotated comments highlighted by urgency with the LazaroBox palette (`URGENT`/`FIX`/`BUG` rose, `WARN`/`HACK` yellow, `TODO` blue, `NOTE`/`INFO` mint, `PERF` violet, `TEST` orchid) | Write `-- URGENT: …` in a comment; `]t`/`[t` jump, `<leader>ft` find all, `<leader>fT` urgent only |
 
+### todo-comments in action
+
+<p align="center">
+    <img src="./todo-comments-demo.gif" alt="todo-comments.nvim in LazaroBox: comments colored by urgency, ]t jumps, live highlight while typing, <leader>ft and <leader>fT Telescope pickers"/>
+</p>
+
 ---
 
 ## 🚀 Quick Start
