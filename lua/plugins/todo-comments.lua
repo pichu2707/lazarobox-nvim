@@ -8,14 +8,15 @@ return {
   dependencies = { "nvim-lua/plenary.nvim" },
   cmd = { "TodoTelescope", "TodoQuickFix", "TodoLocList" },
   opts = {
+    -- Nerd Font glyphs as escapes so editors cannot strip the private-use characters
     keywords = {
-      FIX = { icon = " ", color = "error", alt = { "FIXME", "BUG", "FIXIT", "ISSUE", "URGENT" } },
-      TODO = { icon = " ", color = "info" },
-      HACK = { icon = " ", color = "warning" },
-      WARN = { icon = " ", color = "warning", alt = { "WARNING", "XXX" } },
-      PERF = { icon = " ", color = "perf", alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE" } },
-      NOTE = { icon = " ", color = "hint", alt = { "INFO" } },
-      TEST = { icon = "⏲ ", color = "test", alt = { "TESTING", "PASSED", "FAILED" } },
+      FIX = { icon = "\u{f188} ", color = "error", alt = { "FIXME", "BUG", "FIXIT", "ISSUE", "URGENT" } },
+      TODO = { icon = "\u{f00c} ", color = "info" },
+      HACK = { icon = "\u{f490} ", color = "warning" },
+      WARN = { icon = "\u{f071} ", color = "warning", alt = { "WARNING", "XXX" } },
+      PERF = { icon = "\u{f0e7} ", color = "perf", alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE" } },
+      NOTE = { icon = "\u{f0eb} ", color = "hint", alt = { "INFO" } },
+      TEST = { icon = "\u{f0c3} ", color = "test", alt = { "TESTING", "PASSED", "FAILED" } },
     },
     colors = {
       error = { "DiagnosticError", c.rose },
