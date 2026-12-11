@@ -18,7 +18,12 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 
 ---
 
-## 🆕 What's new in v3.8.0
+## 🆕 What's new in v3.10.0
+
+> ⚠️ **Since v3.10.0 the config needs Neovim 0.12 or newer** and the
+> [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md)
+> (0.26.1+, from your package manager, e.g. `brew install tree-sitter-cli`) plus a C compiler:
+> nvim-treesitter moved to its new `main` branch, which compiles parsers locally.
 
 <p align="center">
     <img src="./lazarobox-demo.gif" alt="LazaroBox.nvim v3.7.0 demo: dashboard, ruff, neotest for Python, Rust and TypeScript, LazaroBox tools"/>
@@ -33,6 +38,9 @@ A standalone, cyberpunk-inspired Neovim colorscheme with zero theme dependencies
 | v3.7.0 | **LazaroBox context keymaps** for `lazarobox-img` and `lazarobox-ascii` | `<leader>zi` optimize image, `<leader>zI` with options, `<leader>za` insert ASCII art |
 | v3.7.1 | **Mason PATH fix**: Neovim no longer puts `/usr/bin` first, so your own toolchains (rustup `cargo`, nvm `node`…) win again; only `python`/`python3` stay pinned to the system interpreter for Mason | Nothing to do: run Rust tests or tools from Neovim and they use your versions |
 | v3.8.0 | **todo-comments.nvim**: annotated comments highlighted by urgency with the LazaroBox palette (`URGENT`/`FIX`/`BUG` rose, `WARN`/`HACK` yellow, `TODO` blue, `NOTE`/`INFO` mint, `PERF` violet, `TEST` orchid) | Write `-- URGENT: …` in a comment; `]t`/`[t` jump, `<leader>ft` find all, `<leader>fT` urgent only |
+| v3.9.0 | **multicursor.nvim**: multiple cursors on matches, lines or mouse clicks, without touching existing keymaps | `<C-n>` add next match; `<leader>M` group: `Mn`/`MN` add next/previous, `Ms`/`MS` skip, `Ma` all matches, `Mj`/`Mk` cursor below/above; `<C-click>` toggle a cursor; `<Esc>` clears them |
+| v3.10.0 | **Database client** (vim-dadbod + dadbod-ui) for SQLite, PostgreSQL, MariaDB and MySQL, with table/column completion in blink. Needs the matching CLI client (`sqlite3`, `psql`, `mariadb`/`mysql`) | `<leader>D` group: `Du` toggle UI, `Da` add connection (`postgresql://user:pw@host/db`, `mariadb://…`, `mysql://…`, `sqlite:/path.db`), `Df` find buffer; run queries with `<leader>S`. Saving never runs a query |
+| v3.10.0 | **nvim-treesitter `main`**: migrated off the archived `master` API; highlighting starts per buffer on Neovim 0.12+ | Nothing to do once the requirements above are met; parsers outside the default list are not auto-installed, add them in `lua/plugins/nvim-treesitter.lua` |
 
 ### todo-comments in action
 
