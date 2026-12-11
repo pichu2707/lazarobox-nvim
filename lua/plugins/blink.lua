@@ -56,6 +56,12 @@ return {
 		-- elsewhere in your config, without redefining it, due to `opts_extend`
 		sources = {
 			default = { 'lsp', 'path', 'snippets', 'buffer' },
+			-- SQL buffers: table/column completion from the active dadbod connection
+			per_filetype = {
+				sql = { 'snippets', 'dadbod', 'buffer' },
+				mysql = { 'snippets', 'dadbod', 'buffer' },
+				plsql = { 'snippets', 'dadbod', 'buffer' },
+			},
 			-- Prioridad de fuentes (LSP primero para React/TypeScript)
 			providers = {
 				lsp = {
@@ -79,6 +85,10 @@ return {
 					name = 'Buffer',
 					module = 'blink.cmp.sources.buffer',
 					score_offset = 40,
+				},
+				dadbod = {
+					name = 'Dadbod',
+					module = 'vim_dadbod_completion.blink',
 				},
 			},
 		},

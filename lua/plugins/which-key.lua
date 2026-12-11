@@ -23,6 +23,7 @@ return {
 			{ "<leader>g", group = "Git" },
 			{ "<leader>G", group = "GitHub" },
 			{ "<leader>h", group = "Harpoon / hunks" },
+			{ "<leader>D", group = "Database" },
 			{ "<leader>i", group = "Images / REPL" },
 			{ "<leader>l", group = "LSP / lint / format" },
 			{ "<leader>L", group = "Live server" },
