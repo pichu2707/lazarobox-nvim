@@ -1,34 +1,39 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	commit = "42fc28ba918343ebfd5565147a42a26580579482",
+	branch = "main",
+	lazy = false, -- the main branch does not support lazy-loading
 	build = ":TSUpdate",
 	config = function()
-		require("nvim-treesitter.configs").setup({
-			ensure_installed = {
-				"lua",
-				"vim",
-				"vimdoc",
-				"query",
-				"markdown",
-				"markdown_inline",
-				"bash",
-				"javascript",
-				"typescript",
-				"tsx",
-				"json",
-				"python",
-				"rust",
-				"html",
-				"css",
-				"sql",
-				"norg",
-			},
-			sync_install = false,
-			auto_install = true,
-			highlight = {
-				enable = true,
-				additional_vim_regex_highlighting = false,
-			},
+		local ts = require("nvim-treesitter")
+		ts.setup({})
+
+		-- Note: "norg" is not part of nvim-treesitter's main parser list.
+		-- neorg (currently disabled) installs its own parser via :Neorg sync-parsers.
+		ts.install({
+			"lua",
+			"vim",
+			"vimdoc",
+			"query",
+			"markdown",
+			"markdown_inline",
+			"bash",
+			"javascript",
+			"typescript",
+			"tsx",
+			"json",
+			"python",
+			"rust",
+			"html",
+			"css",
+			"sql",
+		})
+
+		-- Highlighting is provided by Neovim itself; start it per buffer.
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("lazarobox_treesitter", { clear = true }),
+			callback = function(args)
+				pcall(vim.treesitter.start, args.buf)
+			end,
 		})
 	end,
 }
