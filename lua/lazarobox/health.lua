@@ -14,7 +14,10 @@ local M = {}
 local health = vim.health
 
 local FONT_FAMILY = "JetBrainsMono Nerd Font"
-local MIN_NVIM = { 0, 10 }
+-- nvim-treesitter (rama main) exige Neovim >= 0.12 y el CLI de tree-sitter.
+local MIN_NVIM = { 0, 12 }
+local MIN_TREE_SITTER = { 0, 26, 1 }
+local TREE_SITTER_RELEASES = "https://github.com/tree-sitter/tree-sitter/releases"
 
 -- Herramientas externas que usa el config, con el motivo real de cada una y el
 -- nombre del paquete en cada gestor. `default` cubre los gestores que usan el
@@ -47,10 +50,22 @@ local TOOLS = {
 	},
 	{
 		cmd = "cc",
-		why = "nvim-treesitter (:TSUpdate)",
+		why = "nvim-treesitter (compilar parsers)",
 		alt = "gcc",
 		pkg = { default = "gcc", apt = "build-essential", pacman = "base-devel" },
 		macos_hint = "xcode-select --install",
+	},
+	{
+		cmd = "tar",
+		why = "nvim-treesitter (extraer parsers descargados)",
+		required = true,
+		pkg = { default = "tar" },
+	},
+	{
+		cmd = "curl",
+		why = "nvim-treesitter (descargar parsers)",
+		required = true,
+		pkg = { default = "curl" },
 	},
 	{
 		cmd = "node",
@@ -81,6 +96,27 @@ local TOOLS = {
 		why = "DAP de Python e iron.nvim",
 		alt = "python",
 		pkg = { default = "python3", pacman = "python" },
+	},
+}
+
+-- Clientes de base de datos para vim-dadbod. Son OPCIONALES: solo hacen falta si
+-- usas esa base de datos, asi que su ausencia es informativa, nunca un aviso.
+local DB_CLIENTS = {
+	{
+		cmd = "sqlite3",
+		why = "vim-dadbod (SQLite)",
+		pkg = { default = "sqlite3", dnf = "sqlite", pacman = "sqlite", brew = "sqlite" },
+	},
+	{
+		cmd = "psql",
+		why = "vim-dadbod (PostgreSQL)",
+		pkg = { default = "postgresql", apt = "postgresql-client", zypper = "postgresql" },
+	},
+	{
+		cmd = "mariadb",
+		why = "vim-dadbod (MariaDB/MySQL)",
+		alt = "mysql",
+		pkg = { default = "mariadb", apt = "mariadb-client", pacman = "mariadb-clients", zypper = "mariadb-client" },
 	},
 }
 
@@ -329,6 +365,72 @@ local function check_tools()
 end
 
 -- ---------------------------------------------------------------------------
+-- tree-sitter CLI
+--
+-- Presente no basta: nvim-treesitter (rama main) pide >= 0.26.1 y las versiones
+-- de apt (0.20.x) arrancan pero fallan al compilar parsers.
+-- ---------------------------------------------------------------------------
+
+local function version_at_least(have, min)
+	for i = 1, #min do
+		local h = have[i] or 0
+		if h ~= min[i] then
+			return h > min[i]
+		end
+	end
+	return true
+end
+
+local function check_tree_sitter()
+	health.start("tree-sitter CLI")
+
+	local fix = {
+		"Homebrew: brew install tree-sitter-cli | Arch: pacman -S tree-sitter-cli",
+		"Debian/Ubuntu: binario de " .. TREE_SITTER_RELEASES,
+		"O ejecuta ./install.sh. No lo instales con npm",
+	}
+	local min = table.concat(MIN_TREE_SITTER, ".")
+
+	if not has("tree-sitter") then
+		health.error("tree-sitter no encontrado: nvim-treesitter no puede compilar parsers", fix)
+		return
+	end
+
+	local out = vim.fn.system({ "tree-sitter", "--version" })
+	local major, minor, patch = out:match("(%d+)%.(%d+)%.(%d+)")
+	if vim.v.shell_error ~= 0 or not major then
+		health.warn("No he podido leer la version de tree-sitter", { "Necesitas >= " .. min })
+		return
+	end
+
+	local have = { tonumber(major), tonumber(minor), tonumber(patch) }
+	local current = ("%s.%s.%s"):format(major, minor, patch)
+	if version_at_least(have, MIN_TREE_SITTER) then
+		health.ok("tree-sitter " .. current)
+	else
+		health.error(("tree-sitter %s es demasiado antiguo (necesita >= %s)"):format(current, min), fix)
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- Clientes de base de datos (opcionales)
+-- ---------------------------------------------------------------------------
+
+local function check_db_clients()
+	health.start("Bases de datos (opcional)")
+
+	for _, tool in ipairs(DB_CLIENTS) do
+		local found = has(tool.cmd) and tool.cmd or (tool.alt and has(tool.alt) and tool.alt or nil)
+		if found then
+			health.ok(("%s — %s"):format(found, tool.why))
+		else
+			local hint = install_hint(tool)
+			health.info(("%s no encontrado — %s%s"):format(tool.cmd, tool.why, hint and (" (" .. hint .. ")") or ""))
+		end
+	end
+end
+
+-- ---------------------------------------------------------------------------
 -- Rust
 -- ---------------------------------------------------------------------------
 
@@ -463,6 +565,8 @@ function M.check()
 	check_neovim()
 	check_font()
 	check_tools()
+	check_tree_sitter()
+	check_db_clients()
 	check_rust()
 	check_clipboard()
 	check_config()

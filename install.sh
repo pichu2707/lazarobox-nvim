@@ -32,7 +32,10 @@ readonly FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/downl
 # Clipboard en WSL: lua/config/options.lua:41 espera win32yank.exe en el PATH.
 readonly WIN32YANK_URL="https://github.com/equalsraf/win32yank/releases/latest/download/win32yank-x64.zip"
 
-readonly MIN_NVIM_VERSION="0.10"
+# nvim-treesitter (rama main) exige Neovim >= 0.12 y el CLI de tree-sitter.
+readonly MIN_NVIM_VERSION="0.12"
+readonly MIN_TREE_SITTER_VERSION="0.26.1"
+readonly TREE_SITTER_RELEASE_URL="https://github.com/tree-sitter/tree-sitter/releases/latest/download"
 
 # Flags
 FONTS_ONLY=0
@@ -79,6 +82,14 @@ die() {
 # ------------------------------------------------------------------------------
 
 has() { command -v "$1" >/dev/null 2>&1; }
+
+# version_ge ACTUAL MINIMA -> exito si ACTUAL >= MINIMA. Compara con `sort -V`
+# (numerico por componente), asi 0.12 > 0.9 y 0.12.7 >= 0.12.
+version_ge() {
+	local lowest
+	lowest="$(printf '%s\n%s\n' "$1" "$2" | sort -V | sed -n '1p')"
+	[[ "$lowest" == "$2" ]]
+}
 
 confirm() {
 	local prompt="$1"
@@ -210,7 +221,9 @@ resolve_repo() {
 # Dependencias del sistema
 #
 # La lista sale del propio config, no de suposiciones:
-#   make + compilador C  -> nvim-treesitter (:TSUpdate) y telescope-fzf-native
+#   make + compilador C  -> telescope-fzf-native y compilar parsers de treesitter
+#   tree-sitter (CLI)    -> nvim-treesitter (rama main), >= 0.26.1; NO por npm
+#   tar + curl           -> nvim-treesitter (rama main) descarga los parsers
 #   ripgrep / fd         -> telescope y snacks.picker
 #   imagemagick (magick) -> image.nvim con processor = magick_cli
 #   node + npm           -> live-server, copilot, claudecode, mermaid-cli
@@ -235,7 +248,7 @@ install_deps() {
 		warn "No he detectado gestor de paquetes."
 		[[ "$PLATFORM" == "macos" ]] &&
 			warn "Instala Homebrew primero: https://brew.sh"
-		warn "Instala a mano: git curl unzip make gcc ripgrep fd imagemagick chafa node npm"
+		warn "Instala a mano: git curl tar unzip make gcc tree-sitter-cli ripgrep fd imagemagick chafa node npm"
 		return
 	fi
 
@@ -249,6 +262,7 @@ install_deps() {
 
 	link_fd_binary
 	[[ "$PLATFORM" == "wsl" ]] && install_win32yank
+	install_tree_sitter_cli
 	install_mermaid_cli
 }
 
@@ -347,6 +361,88 @@ link_fd_binary() {
 		*":$HOME/.local/bin:"*) ;;
 		*) warn "Añade ~/.local/bin a tu PATH para que 'fd' se resuelva" ;;
 		esac
+	fi
+}
+
+# Version del CLI de tree-sitter instalado, o vacio si no esta o no se entiende.
+tree_sitter_version() {
+	local raw
+	has tree-sitter || return 0
+	raw="$(tree-sitter --version 2>/dev/null)" || return 0
+	if [[ "$raw" =~ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
+		printf '%s' "${BASH_REMATCH[1]}"
+	fi
+}
+
+tree_sitter_ok() {
+	local v
+	v="$(tree_sitter_version)"
+	[[ -n "$v" ]] && version_ge "$v" "$MIN_TREE_SITTER_VERSION"
+}
+
+# nvim-treesitter (rama main) necesita el CLI `tree-sitter` >= 0.26.1 para
+# compilar los parsers. Los repos de Debian/Ubuntu llevan 0.20.x (demasiado
+# antiguo), asi que si el paquete de la distro no llega bajamos el binario de
+# la release oficial a ~/.local/bin. Nunca npm: el binario npm no es el
+# soportado por nvim-treesitter.
+install_tree_sitter_cli() {
+	if tree_sitter_ok; then
+		skip "tree-sitter $(tree_sitter_version) ya presente"
+		return
+	fi
+
+	# Paquetes de distro con version suficiente (verificado en Arch extra,
+	# Fedora 44+ y Homebrew). apt y zypper se saltan: o no llegan o no existe.
+	case "$PKG_MANAGER" in
+	brew) brew install tree-sitter-cli >/dev/null 2>&1 || true ;;
+	pacman) as_root pacman -S --needed --noconfirm tree-sitter-cli >/dev/null 2>&1 || true ;;
+	dnf) as_root dnf install -y tree-sitter-cli >/dev/null 2>&1 || true ;;
+	esac
+	if tree_sitter_ok; then
+		ok "tree-sitter $(tree_sitter_version) instalado desde $PKG_MANAGER"
+		return
+	fi
+
+	install_tree_sitter_release
+}
+
+install_tree_sitter_release() {
+	if ! has unzip; then
+		warn "Sin unzip: no puedo instalar tree-sitter; hazlo a mano desde https://github.com/tree-sitter/tree-sitter/releases"
+		return
+	fi
+
+	local os arch
+	case "$(uname -s)" in
+	Darwin) os="macos" ;;
+	Linux) os="linux" ;;
+	*) warn "Sistema no soportado para el binario de tree-sitter"; return ;;
+	esac
+	case "$(uname -m)" in
+	x86_64 | amd64) arch="x64" ;;
+	aarch64 | arm64) arch="arm64" ;;
+	*) warn "Arquitectura $(uname -m) sin binario oficial de tree-sitter; usa 'cargo install tree-sitter-cli --locked'"; return ;;
+	esac
+
+	local tmp="${TMP_DIR:-$(mktemp -d)}"
+	[[ -z "$TMP_DIR" ]] && TMP_DIR="$tmp"
+	local zip="$tmp/tree-sitter-cli.zip"
+
+	info "Descargando tree-sitter CLI (release oficial, $os-$arch)"
+	if download "$TREE_SITTER_RELEASE_URL/tree-sitter-cli-$os-$arch.zip" "$zip" &&
+		unzip -oq "$zip" tree-sitter -d "$tmp/ts"; then
+		mkdir -p "$HOME/.local/bin"
+		install -m 0755 "$tmp/ts/tree-sitter" "$HOME/.local/bin/tree-sitter"
+		ok "tree-sitter instalado en ~/.local/bin/tree-sitter"
+		case ":$PATH:" in
+		*":$HOME/.local/bin:"*) ;;
+		*) warn "Añade ~/.local/bin a tu PATH para que 'tree-sitter' se resuelva" ;;
+		esac
+		# Delante en el PATH de este proceso: el resumen debe ver el binario nuevo
+		# y no uno antiguo del sistema (p. ej. el 0.20 de apt).
+		export PATH="$HOME/.local/bin:$PATH"
+	else
+		warn "No he podido instalar tree-sitter; hazlo a mano (>= $MIN_TREE_SITTER_VERSION), nunca con npm"
 	fi
 }
 
@@ -635,9 +731,7 @@ check_neovim() {
 		return 1
 	fi
 
-	local oldest
-	oldest="$(printf '%s\n%s\n' "$MIN_NVIM_VERSION" "$version" | sort -V)"
-	if [[ "$(sed -n '1p' <<<"$oldest")" != "$MIN_NVIM_VERSION" ]]; then
+	if ! version_ge "$version" "$MIN_NVIM_VERSION"; then
 		warn "Neovim $version detectado; LazaroBox pide >= $MIN_NVIM_VERSION"
 		return 1
 	fi
@@ -662,6 +756,14 @@ summary() {
 		ok "Todas las herramientas externas presentes"
 	else
 		warn "Faltan (opcionales, degradan funciones): ${missing[*]}"
+	fi
+
+	# nvim-treesitter (rama main) no arranca sin el CLI: no es opcional.
+	if tree_sitter_ok; then
+		ok "tree-sitter $(tree_sitter_version)"
+	else
+		warn "tree-sitter CLI >= $MIN_TREE_SITTER_VERSION no encontrado: nvim-treesitter no podra compilar parsers"
+		warn "Instalalo con tu gestor de paquetes (tree-sitter-cli) o desde https://github.com/tree-sitter/tree-sitter/releases; no con npm"
 	fi
 
 	if ! has rustup; then

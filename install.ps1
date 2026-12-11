@@ -53,7 +53,10 @@ $LazaroboxRepo = 'https://github.com/pichu2707/lazarobox-nvim.git'
 $FontArchive   = 'JetBrainsMono'
 $FontFamily    = 'JetBrainsMono Nerd Font'
 $FontUrl       = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$FontArchive.zip"
-$MinNvim       = [version]'0.10'
+# nvim-treesitter (rama main) exige Neovim >= 0.12 y el CLI de tree-sitter.
+# [version] compara por componentes numericos: 0.12 > 0.9 (no es texto).
+$MinNvim        = [version]'0.12'
+$MinTreeSitter  = [version]'0.26.1'
 
 # Instalacion de fuentes por usuario (Windows 10 1803+). Sin admin.
 $UserFontDir  = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
@@ -241,7 +244,9 @@ function Set-WindowsTerminalFont {
 # Dependencias
 #
 # Misma lista que install.sh, sacada de lo que el config usa de verdad:
-#   compilador C -> nvim-treesitter y telescope-fzf-native
+#   compilador C -> telescope-fzf-native y compilar parsers de treesitter
+#   tree-sitter  -> CLI de nvim-treesitter (rama main), >= 0.26.1; NO por npm
+#   tar + curl   -> nvim-treesitter descarga los parsers (vienen con Windows 10+)
 #   ripgrep / fd -> telescope y snacks.picker
 #   imagemagick  -> image.nvim (processor = magick_cli)
 #   node + npm   -> live-server, copilot, claudecode, mermaid-cli
@@ -257,7 +262,7 @@ function Install-Dependencies {
 
     if (-not (Test-Command winget)) {
         Write-Warn 'winget no disponible (necesita App Installer desde Microsoft Store).'
-        Write-Warn 'Instala a mano: git, ripgrep, fd, nodejs, python, imagemagick, zig'
+        Write-Warn 'Instala a mano: git, ripgrep, fd, nodejs, python, imagemagick, zig, tree-sitter-cli'
         return
     }
 
@@ -290,7 +295,48 @@ function Install-Dependencies {
         }
     }
 
+    Install-TreeSitterCli
     Install-MermaidCli
+}
+
+# Version del CLI de tree-sitter en PATH, o $null si no esta o no se entiende.
+function Get-TreeSitterVersion {
+    if (-not (Test-Command tree-sitter)) { return $null }
+    $out = (tree-sitter --version 2>$null | Select-Object -First 1)
+    if ($out -match '(\d+\.\d+\.\d+)') { return [version]$Matches[1] }
+    return $null
+}
+
+# nvim-treesitter (rama main) necesita el CLI >= 0.26.1. winget lo publica como
+# tree-sitter.tree-sitter-cli (binario oficial de la release). Nunca npm.
+function Install-TreeSitterCli {
+    $current = Get-TreeSitterVersion
+    if ($current -and $current -ge $MinTreeSitter) {
+        Write-Skip "tree-sitter $current ya presente"
+        return
+    }
+    if ($current) {
+        Write-Warn "tree-sitter $current es anterior a $MinTreeSitter; intento actualizar"
+    }
+
+    Write-Info 'Instalando tree-sitter.tree-sitter-cli'
+    winget install --id tree-sitter.tree-sitter-cli --exact --silent `
+        --accept-package-agreements --accept-source-agreements 2>$null | Out-Null
+
+    # winget actualiza el PATH del usuario, pero esta sesion no lo ve: lo recargamos.
+    # Se valida por la version instalada y no por $LASTEXITCODE, porque winget
+    # devuelve codigos distintos de 0 en casos benignos ("ya instalado").
+    $env:Path = @(
+        [Environment]::GetEnvironmentVariable('Path', 'Machine'),
+        [Environment]::GetEnvironmentVariable('Path', 'User')
+    ) -join ';'
+    $installed = Get-TreeSitterVersion
+    if ($installed -and $installed -ge $MinTreeSitter) {
+        Write-Ok "tree-sitter $installed instalado"
+    }
+    else {
+        Write-Warn "winget no ha podido instalar tree-sitter-cli; descargalo de https://github.com/tree-sitter/tree-sitter/releases (>= $MinTreeSitter)"
+    }
 }
 
 function Install-MermaidCli {
@@ -414,6 +460,15 @@ function Write-Summary {
     Write-Step 'Resumen'
 
     Test-Neovim
+
+    $tsVersion = Get-TreeSitterVersion
+    if ($tsVersion -and $tsVersion -ge $MinTreeSitter) {
+        Write-Ok "tree-sitter $tsVersion"
+    }
+    else {
+        Write-Warn "tree-sitter CLI >= $MinTreeSitter no encontrado: nvim-treesitter no podra compilar parsers"
+        Write-Warn 'Instalalo con: winget install tree-sitter.tree-sitter-cli (no con npm)'
+    }
 
     $missing = @()
     foreach ($tool in @('git', 'rg', 'fd', 'node', 'npm', 'magick', 'mmdc')) {
