@@ -1,2 +1,5 @@
 pack/github/start/copilot.vim/
 pack/github/start/copilot.vim/
+
+# Per-machine AI skill registry (contains local paths and account ids)
+.atl/
