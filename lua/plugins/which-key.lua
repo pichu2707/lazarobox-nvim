@@ -27,6 +27,7 @@ return {
 			{ "<leader>l", group = "LSP / lint / format" },
 			{ "<leader>L", group = "Live server" },
 			{ "<leader>m", group = "Media" },
+			{ "<leader>M", group = "Multicursor", mode = { "n", "x" } },
 			{ "<leader>O", group = "OpenCode" },
 			{ "<leader>r", group = "Rename" },
 			{ "<leader>R", group = "Rust" },
