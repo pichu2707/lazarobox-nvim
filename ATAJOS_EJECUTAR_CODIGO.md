@@ -390,7 +390,10 @@ Solo en archivos `.tex`. El prefijo es `\`.
 | `<leader>za` | Insertar arte ASCII a partir de una imagen | Cualquiera |
 
 - En Markdown, los bloques `mermaid` y las fórmulas `$...$` / `$$...$$` se dibujan en el
-  propio texto (Kitty, WezTerm o Ghostty).
+  propio texto (Kitty o Ghostty; en WezTerm, al poner el cursor encima).
+- Donde no se pueden dibujar imágenes en el texto (por ejemplo, dentro de `lazarobox-shell`),
+  las fórmulas se muestran como texto con `latex2text` (`pipx install pylatexenc`).
+  Los diagramas no tienen versión en texto.
 - Si el terminal no dibuja imágenes, `<leader>ip` abre el visor del sistema.
 - `<leader>zi`, `<leader>zI` y `<leader>za` necesitan las herramientas de LazaroBox.
 

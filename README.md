@@ -251,7 +251,8 @@ vim.g.lazarobox_transparent = true
 
 - **LaTeX**: full `.tex` documents with VimTeX, compiled by `tectonic`, with `texlab` for completion.
   Buffer-local maps live under `\l` (`\ll` compile, `\lv` view, `\le` errors, `\lw` compile on save).
-- **Markdown**: formulas and `mermaid` blocks render inline in Kitty, WezTerm or Ghostty.
+- **Markdown**: formulas and `mermaid` blocks render inline in Kitty or Ghostty. Where the terminal
+  cannot draw inline images, formulas are shown as text if `latex2text` is installed.
 - **Mermaid files**: `K` previews a `.mmd` / `.mermaid` buffer.
 
 All of it is optional: run `:checkhealth lazarobox` to see what is missing.

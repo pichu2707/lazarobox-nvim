@@ -8,12 +8,16 @@ local reading_mode = {
 local base_opts
 local reading = false
 
-local function toggle_reading_mode()
-	reading = not reading
+local function apply()
 	local opts = reading and vim.tbl_deep_extend("force", base_opts, reading_mode) or base_opts
 	local render_markdown = require("render-markdown")
 	render_markdown.setup(opts)
 	render_markdown.set(true)
+end
+
+local function toggle_reading_mode()
+	reading = not reading
+	apply()
 	vim.notify(reading and "Reading mode on" or "Editing mode on", vim.log.levels.INFO, { title = "Markdown" })
 end
 
@@ -28,8 +32,9 @@ return {
 		{ "<leader>mr", toggle_reading_mode, ft = "markdown", desc = "Markdown: alternar modo lectura" },
 	},
 	opts = {
-		-- snacks.image already renders formulas as images
-		latex = { enabled = false },
+		-- snacks.image renders formulas as images; lazarobox.formula_text turns
+		-- this on where the terminal cannot show them
+		latex = { enabled = false, converter = { "utftex", "latex2text" } },
 		pipe_table = {
 			preset = "round",
 			style = "full",
@@ -44,5 +49,9 @@ return {
 	config = function(_, opts)
 		base_opts = opts
 		require("render-markdown").setup(opts)
+		require("lazarobox.formula_text").setup(Snacks.image, function()
+			base_opts.latex.enabled = true
+			apply()
+		end)
 	end,
 }

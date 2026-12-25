@@ -131,6 +131,13 @@ local LATEX_TOOLS = {
 		url = "https://tectonic-typesetting.github.io/book/latest/installation/",
 	},
 	{
+		cmd = "latex2text",
+		why = "formulas de Markdown como texto si el terminal no muestra imagenes",
+		pipx = "pylatexenc",
+		windows_hint = "pipx install pylatexenc",
+		url = "https://pypi.org/project/pylatexenc/",
+	},
+	{
 		cmd = "texlab",
 		why = "LSP de LaTeX",
 		mason = "texlab",
@@ -208,6 +215,9 @@ local function install_hint(tool)
 	-- Paquetes que no estan en los repositorios de las distros.
 	if tool.npm then
 		return ("npm install -g %s"):format(tool.npm)
+	end
+	if tool.pipx then
+		return ("pipx install %s"):format(tool.pipx)
 	end
 
 	-- En macOS el compilador no viene de un paquete, sino de las Command Line Tools.

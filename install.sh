@@ -265,6 +265,7 @@ install_deps() {
 	install_tree_sitter_cli
 	install_mermaid_cli
 	install_tectonic
+	install_latex2text
 }
 
 # `sudo` solo si no somos root; asi el script tambien funciona en contenedores.
@@ -487,6 +488,31 @@ install_tectonic() {
 			ok "tectonic instalado"
 		else
 			warn "No he podido instalar tectonic; LaTeX quedara sin compilador"
+		fi
+	fi
+}
+
+# Opcional: muestra las formulas de Markdown como texto donde el terminal no
+# puede dibujar imagenes (render-markdown.nvim).
+install_latex2text() {
+	if has latex2text; then
+		skip "latex2text ya presente"
+		return
+	fi
+	if ! has pipx && ! has uv; then
+		warn "latex2text (formulas como texto, opcional): instala pipx y lanza: pipx install pylatexenc"
+		return
+	fi
+	if confirm "Instalar latex2text para ver formulas como texto (opcional)?"; then
+		if has pipx; then
+			pipx install pylatexenc >/dev/null 2>&1 || true
+		else
+			uv tool install pylatexenc >/dev/null 2>&1 || true
+		fi
+		if has latex2text || [[ -x "$HOME/.local/bin/latex2text" ]]; then
+			ok "latex2text instalado"
+		else
+			warn "No he podido instalar latex2text; hazlo a mano con: pipx install pylatexenc"
 		fi
 	fi
 }

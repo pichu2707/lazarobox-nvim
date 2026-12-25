@@ -298,6 +298,7 @@ function Install-Dependencies {
     Install-TreeSitterCli
     Install-MermaidCli
     Install-Tectonic
+    Install-Latex2text
 }
 
 # Version del CLI de tree-sitter en PATH, o $null si no esta o no se entiende.
@@ -373,6 +374,24 @@ function Install-Tectonic {
         catch { Write-Warn "scoop ha fallado: $($_.Exception.Message)" }
         if (Test-Command tectonic) { Write-Ok 'tectonic instalado' }
         else { Write-Warn 'No he podido instalar tectonic' }
+    }
+}
+
+# Opcional: formulas de Markdown como texto donde el terminal no dibuja imagenes.
+function Install-Latex2text {
+    if (Test-Command latex2text) {
+        Write-Skip 'latex2text ya presente'
+        return
+    }
+    if (-not (Test-Command pipx)) {
+        Write-Warn 'latex2text (formulas como texto, opcional): instala pipx y lanza "pipx install pylatexenc"'
+        return
+    }
+    if (Confirm-Action 'Instalar latex2text para ver formulas como texto (opcional)?') {
+        try { pipx install pylatexenc 2>$null | Out-Null }
+        catch { Write-Warn "pipx ha fallado: $($_.Exception.Message)" }
+        if (Test-Command latex2text) { Write-Ok 'latex2text instalado' }
+        else { Write-Warn 'No he podido confirmar latex2text; abre otra terminal o lanza "pipx install pylatexenc"' }
     }
 }
 
