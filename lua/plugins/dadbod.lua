@@ -17,9 +17,9 @@ return {
 		"DBUIFindBuffer",
 	},
 	keys = {
-		{ "<leader>Du", "<cmd>DBUIToggle<cr>", desc = "Toggle DB UI" },
-		{ "<leader>Df", "<cmd>DBUIFindBuffer<cr>", desc = "Find DB buffer" },
-		{ "<leader>Da", "<cmd>DBUIAddConnection<cr>", desc = "Add DB connection" },
+		{ "<leader>Du", "<cmd>DBUIToggle<cr>", desc = "Base de datos: mostrar u ocultar panel" },
+		{ "<leader>Df", "<cmd>DBUIFindBuffer<cr>", desc = "Base de datos: localizar este archivo en el panel" },
+		{ "<leader>Da", "<cmd>DBUIAddConnection<cr>", desc = "Base de datos: añadir conexión" },
 	},
 	init = function()
 		vim.g.db_ui_use_nerd_fonts = 1

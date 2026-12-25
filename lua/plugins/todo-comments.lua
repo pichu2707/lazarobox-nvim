@@ -29,9 +29,9 @@ return {
     },
   },
   keys = {
-    { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
-    { "[t", function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
-    { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Find: Todo comments" },
-    { "<leader>fT", "<cmd>TodoTelescope keywords=FIX,FIXME,BUG,URGENT<cr>", desc = "Find: Urgent comments" },
+    { "]t", function() require("todo-comments").jump_next() end, desc = "Comentarios: TODO siguiente" },
+    { "[t", function() require("todo-comments").jump_prev() end, desc = "Comentarios: TODO anterior" },
+    { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Buscar: comentarios TODO" },
+    { "<leader>fT", "<cmd>TodoTelescope keywords=FIX,FIXME,BUG,URGENT<cr>", desc = "Buscar: comentarios urgentes (FIX, BUG)" },
   },
 }

@@ -1,264 +1,485 @@
 # Atajos de LazaroBox.nvim
 
-Esta es la guia de control de keymaps. El objetivo no es memorizarlo todo: es saber que existe, donde buscarlo y que prefijo toca cada area.
+Guía ordenada por tarea. Ábrela desde cualquier sitio con `<leader>H` o `:Atajos`
+(`q` la cierra, `/` busca).
 
-## Camino rapido
+- `<leader>` es `Space`.
+- `<localleader>` es `\`.
+- "Visual" significa: con texto seleccionado.
+- La columna "Dónde" avisa de los atajos que solo existen en ciertos archivos.
 
-1. Pulsa `<leader>` y espera un momento para ver los grupos disponibles con Which-Key.
-2. Usa `<leader>fk` para buscar cualquier atajo por nombre con Telescope.
-3. Usa `:Keymaps` si prefieres abrir el buscador como comando.
-4. Usa `:map <atajo>` si necesitas comprobar exactamente que comando ejecuta Neovim.
+## Lo esencial
 
-`<leader>` suele ser `Space`. Compruebalo con `:echo mapleader` si tienes dudas.
-
-## Mapa mental
-
-| Prefijo | Area | Uso principal |
-| --- | --- | --- |
-| `<leader>a` | AI | Claude / Avante |
-| `<leader>b` | Buffers | Cerrar o saltar a buffers |
-| `<leader>c` | Code docs | Generar documentacion con Neogen |
-| `<leader>f` | Find | Buscar archivos, config, keymaps |
-| `<leader>g` | Git | Comandos Git locales con Fugitive |
-| `<leader>G` | GitHub | Issues y pull requests con Snacks |
-| `<leader>h` | Harpoon / hunks | Harpoon y acciones de Gitsigns |
-| `<leader>i` | Imagenes / REPL | Preview de imagen y REPL helpers |
-| `<leader>l` | LSP / lint / format | Diagnosticos, linting y formato |
-| `<leader>L` | Live server | Servidor web local |
-| `<leader>m` | Media | Abrir PDF/video externo |
-| `<leader>r` | Run snippets | SnipRun |
-| `<leader>R` | Rust | Diagnosticos Rust buffer-locales |
-| `<leader>s` | Search | Busquedas en buffers/proyecto |
-| `<leader>t` | Terminal | ToggleTerm |
-| `<leader>w` | Windows | Splits y cierre de ventanas |
-| `<leader>x` | Execute file | Ejecutar archivo actual |
-
-## Descubrimiento
-
-| Atajo | Accion |
+| Atajo | Para qué |
 | --- | --- |
-| `<leader>?` | Muestra keymaps del buffer actual |
-| `<leader>fk` | Busca todos los keymaps con Telescope |
-| `:Keymaps` | Abre el mismo buscador de keymaps desde comandos |
-| Dashboard `k` | Abre el buscador de keymaps desde la pantalla inicial |
-| `<leader><space>` | Smart find files |
-| `<leader>,` | Buffers abiertos |
-| `<leader>/` | Grep del proyecto |
-| `<leader>:` | Historial de comandos |
-| `<leader>n` | Historial de notificaciones |
-| `<leader>e` | Explorador de archivos |
+| `<leader><space>` | Encontrar un archivo |
+| `<leader>/` | Buscar texto en todo el proyecto |
+| `<leader>e` | Explorador de archivos lateral |
+| `<Tab>` | Pasar al siguiente archivo abierto |
+| `gd` | Ir a la definición |
+| `K` | Ver la documentación de lo que hay bajo el cursor |
+| `<leader>ca` | Arreglos y acciones que propone el LSP |
+| `<leader>lf` | Formatear |
+| `<leader>X` | Ejecutar el archivo en una terminal flotante |
+| `<C-t>` | Abrir u ocultar la terminal |
+| `<leader>gs` | Estado de Git |
+| `<leader>H` | Abrir esta guía |
 
-## Edicion basica
+## Cómo descubrir el resto
 
-| Atajo | Accion |
+| Atajo | Qué muestra |
 | --- | --- |
-| `<A-j>` | Mueve linea o seleccion hacia abajo |
-| `<A-k>` | Mueve linea o seleccion hacia arriba |
-| `<leader>y` | Copia al portapapeles del sistema |
-| `<leader>Y` | Copia la linea al portapapeles del sistema |
-| `<leader>p` | Pega desde el portapapeles del sistema despues |
-| `<leader>P` | Pega desde el portapapeles del sistema antes |
+| `<leader>` | Pulsa y espera: Which-Key enseña los grupos y sus teclas |
+| `<leader>?` | Todos los atajos disponibles, desde la raíz |
+| `<leader>fk` | Buscador de atajos por nombre (también `:Keymaps`) |
+| `<leader>H` | Esta guía (también `:Atajos`) |
 
-## Ventanas y buffers
+Para saber qué ejecuta una tecla y dónde se define: `:verbose map <tecla>`.
+Dentro de Oil, `g?` muestra su ayuda.
 
-| Atajo | Accion |
+## Moverse y buscar
+
+| Atajo | Acción |
 | --- | --- |
-| `<C-h>` | Ir a ventana izquierda |
-| `<C-j>` | Ir a ventana inferior |
-| `<C-k>` | Ir a ventana superior |
-| `<C-l>` | Ir a ventana derecha |
-| `<leader>wv` | Split vertical |
-| `<leader>wh` | Split horizontal |
-| `<leader>wq` | Cerrar ventana |
-| `<Tab>` | Buffer siguiente |
-| `<S-Tab>` | Buffer anterior |
-| `gb` | Buffer siguiente |
-| `gB` | Buffer anterior |
-| `<leader>bc` | Cerrar buffer |
-| `<leader>b1` ... `<leader>b5` | Saltar a buffer 1-5 |
-
-## Buscar
-
-| Atajo | Accion |
-| --- | --- |
+| `<leader><space>` | Buscar archivos (inteligente) |
 | `<leader>ff` | Buscar archivos |
 | `<leader>fg` | Buscar archivos de Git |
-| `<leader>fb` | Buscar buffers |
-| `<leader>fc` | Buscar archivos de config |
-| `<leader>fp` | Buscar proyectos |
 | `<leader>fr` | Archivos recientes |
-| `<leader>sb` | Lineas del buffer actual |
-| `<leader>sB` | Grep en buffers abiertos |
-| `<leader>sg` | Grep del proyecto |
-| `<leader>sw` | Buscar palabra o seleccion visual |
+| `<leader>fc` | Archivos de la configuración de Neovim |
+| `<leader>fp` | Proyectos |
+| `<leader>fb` | Archivos abiertos (igual que `<leader>,`) |
+| `<leader>,` | Archivos abiertos |
+| `<leader>/` | Texto en el proyecto (igual que `<leader>sg`) |
+| `<leader>sg` | Texto en el proyecto |
+| `<leader>sw` | La palabra bajo el cursor o la selección, en el proyecto |
+| `<leader>sb` | Líneas del archivo actual |
+| `<leader>sB` | Texto en los archivos abiertos |
+| `<leader>ss` | Símbolos del archivo (funciones, clases) |
+| `<leader>sS` | Símbolos del proyecto |
+| `<leader>ft` | Comentarios TODO |
+| `<leader>fT` | Comentarios urgentes (FIX, BUG, URGENT) |
+| `]t` | Siguiente comentario TODO |
+| `[t` | Comentario TODO anterior |
+| `<leader>:` | Historial de comandos |
+| `<leader>n` | Historial de notificaciones |
 
-## LSP, lint y formato
+### Explorar archivos
 
-| Atajo | Accion |
+| Atajo | Acción |
 | --- | --- |
-| `K` | Documentacion hover |
-| `gd` | Ir a definicion |
-| `gr` | Buscar referencias |
-| `<leader>rn` | Renombrar simbolo |
-| `<leader>ca` | Code action |
-| `<leader>ld` | Detalle del diagnostico actual |
-| `[d` | Diagnostico anterior |
-| `]d` | Diagnostico siguiente |
-| `<leader>lq` | Lista de diagnosticos |
-| `<leader>ll` | Ejecutar lint |
-| `<leader>li` | Info de linters |
-| `<leader>lf` | Formatear archivo o rango visual |
-| `<leader>lF` | Ver estado de format on save |
+| `<leader>e` | Explorador lateral |
+| `<leader>o` | Oil: la carpeta como texto editable |
+| `-` | Oil en la carpeta del archivo actual |
+
+### Harpoon: tus archivos fijos
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>ha` | Añadir el archivo actual |
+| `<leader>hh` | Ver la lista |
+| `<leader>1` `<leader>2` `<leader>3` `<leader>4` | Ir al archivo 1 a 4 |
+| `<leader>hn` | Siguiente |
+| `<leader>hp` | Anterior |
+
+### Dentro de Oil
+
+Edita la lista como texto (renombrar, `dd` para borrar) y guarda con `:w`.
+Lo borrado va a la papelera.
+
+| Atajo | Acción | Dónde |
+| --- | --- | --- |
+| `<CR>` | Abrir | Oil |
+| `-` | Subir una carpeta | Oil |
+| `_` | Ir al directorio de trabajo | Oil |
+| `<C-v>` | Abrir en split vertical | Oil |
+| `<C-x>` | Abrir en split horizontal | Oil |
+| `<C-t>` | Abrir en pestaña nueva (aquí no abre la terminal) | Oil |
+| `<C-p>` | Vista previa | Oil |
+| `<C-r>` | Refrescar | Oil |
+| `<C-c>` | Cerrar Oil | Oil |
+| `gs` | Cambiar el orden | Oil |
+| `gx` | Abrir con la aplicación del sistema | Oil |
+| `g.` | Mostrar u ocultar archivos ocultos | Oil |
+| `g?` | Ayuda con el resto de teclas | Oil |
+
+Dentro de Oil, `Ctrl+h` abre un split y `Ctrl+l` refresca: ahí no cambian de ventana.
+
+## Editar
+
+| Atajo | Acción |
+| --- | --- |
+| `<A-j>` | Bajar la línea o la selección |
+| `<A-k>` | Subir la línea o la selección |
+| `gcc` | Comentar o descomentar la línea |
+| `gc` | Comentar la selección (Visual) o un movimiento |
+| `<M-e>` | Envolver con paréntesis o comillas (modo Insertar) |
+| `<leader>cd` | Documentar la función actual |
+| `<leader>cD` | Documentar la clase o tipo |
+| `<leader>cf` | Documentar el archivo |
+| `<leader>cs` | Capturar la selección como imagen (Visual) |
+
+Copiar y pegar: `y` y `p` normales ya usan el portapapeles del sistema.
+
+### Autocompletado y sugerencias (modo Insertar)
+
+| Atajo | Acción |
+| --- | --- |
+| `<Tab>` | Aceptar la opción del menú o avanzar en un snippet |
+| `<C-Space>` | Abrir el menú o su documentación |
+| `<C-n>` | Siguiente opción |
+| `<C-p>` | Opción anterior |
+| `<C-e>` | Cerrar el menú |
+| `<M-]>` | Siguiente sugerencia de Copilot |
+| `<M-[>` | Sugerencia anterior de Copilot |
+| `<C-]>` | Descartar la sugerencia de Copilot |
+
+### Multicursor
+
+| Atajo | Acción |
+| --- | --- |
+| `<C-n>` | Añadir cursor en la siguiente coincidencia (igual que `<leader>Mn`) |
+| `<leader>Mn` | Siguiente coincidencia |
+| `<leader>MN` | Coincidencia anterior |
+| `<leader>Ms` | Saltar la siguiente |
+| `<leader>MS` | Saltar la anterior |
+| `<leader>Ma` | Cursor en todas las coincidencias |
+| `<leader>Mj` | Añadir cursor abajo |
+| `<leader>Mk` | Añadir cursor arriba |
+| `<leader>Mt` | Poner o quitar cursor |
+| `<C-LeftMouse>` | Poner o quitar cursor con el ratón |
+
+Solo mientras hay varios cursores:
+
+| Atajo | Acción |
+| --- | --- |
+| `<Left>` | Cursor anterior |
+| `<Right>` | Cursor siguiente |
+| `<leader>Mx` | Quitar el cursor actual |
+| `<Esc>` | Reactivar o quitar los cursores |
+
+## Ejecutar código
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>x` | Ejecuta con `:!`; la salida aparece en la línea de comandos |
+| `<leader>X` | Ejecuta en una terminal flotante que se queda abierta |
+| `<leader>vd` | Ejecuta `npm run dev` en un panel, sea cual sea el proyecto |
+
+- `<leader>x` sirve para salidas cortas. `<leader>X` para programas largos o interactivos.
+- Ambos admiten Python, JavaScript, TypeScript, Lua, Bash, Java y Rust.
+- Solo `<leader>x` admite además SQL (pide el fichero SQLite) y HTML (abre el navegador).
+- En Rust con `Cargo.toml` usa `cargo run --bin`; si no, `rustc`.
+- SnipRun no tiene atajos: usa `:SnipRun`.
+
+### Servidor web
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>Ls` | Iniciar live-server y abrir `http://localhost:5500` |
+| `<leader>Lx` | Detener live-server |
+
+## REPL
+
+Primero abre el REPL; después envíale código.
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>py` | Abrir Python |
+| `<leader>js` | Abrir JavaScript (node) |
+| `<leader>ts` | Abrir TypeScript (ts-node) |
+| `<leader>sl` | Enviar la línea |
+| `<leader>sc` | Enviar un movimiento, o la selección en Visual |
+| `<leader>sp` | Enviar el párrafo |
+| `<leader>su` | Enviar desde el inicio hasta el cursor |
+| `<leader>sf` | Enviar el archivo completo |
+| `<leader>sm` | Reenviar el último bloque enviado |
+| `<leader>s<CR>` | Mandar Enter |
+| `<leader>s<Space>` | Interrumpir (Ctrl+C) |
+| `<leader>cl` | Limpiar la pantalla |
+| `<leader>sq` | Cerrar |
+| `<leader>ir` | Reiniciar |
+| `<leader>ih` | Ocultar |
+
+## Depurar
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>db` | Poner o quitar punto de ruptura |
+| `<leader>dB` | Punto de ruptura con condición |
+| `<leader>dc` | Iniciar o continuar |
+| `<leader>do` | Avanzar una línea |
+| `<leader>di` | Entrar en la función |
+| `<leader>dO` | Salir de la función |
+| `<leader>de` | Evaluar la expresión o la selección |
+| `<leader>du` | Mostrar u ocultar los paneles |
+| `<leader>df` | Abrir un panel en ventana flotante |
+| `<leader>dr` | Consola REPL del depurador |
+| `<leader>dl` | Repetir la última sesión |
+| `<leader>dt` | Terminar |
+
+En los paneles: `<CR>` expande, `o` abre, `e` edita, `d` borra, `t` activa o desactiva, `r` envía al REPL.
+
+## Tests
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>Tt` | El test más cercano |
+| `<leader>Tf` | Los tests del archivo |
+| `<leader>Ta` | Todos los del proyecto |
+| `<leader>Tl` | Repetir el último |
+| `<leader>Td` | Depurar el más cercano |
+| `<leader>Ts` | Resumen |
+| `<leader>To` | Salida del test |
+| `<leader>TO` | Panel de salida |
+| `<leader>Tw` | Vigilar el archivo y repetir al cambiar |
+| `<leader>TS` | Detener |
+
+## Git
+
+### Repositorio
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>gs` | Estado (dentro, `g?` muestra la ayuda) |
+| `<leader>ga` | Añadir el archivo actual |
+| `<leader>gA` | Añadir todo |
+| `<leader>gc` | Commit |
+| `<leader>gca` | Corregir el último commit (amend) |
+| `<leader>gp` | Push |
+| `<leader>gP` | Pull |
+| `<leader>gf` | Fetch |
+| `<leader>gd` | Diff del archivo en split |
+| `<leader>gb` | Blame del archivo |
+| `<leader>gl` | Historial resumido |
+| `<leader>gL` | Historial completo |
+| `<leader>gB` | Listar ramas |
+| `<leader>gco` | Cambiar de rama (deja el comando para completar) |
+| `<leader>gm` | Fusionar (deja el comando para completar) |
+| `<leader>gr` | Rebase (deja el comando para completar) |
+| `<leader>gz` | Guardar en stash |
+| `<leader>gZ` | Recuperar el stash |
+| `<leader>go` | Abrir en GitHub (también en Visual) |
+
+### Cambios dentro del archivo (hunks)
+
+| Atajo | Acción | Dónde |
+| --- | --- | --- |
+| `]h` | Siguiente cambio | Repositorio Git |
+| `[h` | Cambio anterior | Repositorio Git |
+| `<leader>hP` | Previsualizar | Repositorio Git |
+| `<leader>hs` | Preparar el cambio (stage), también Visual | Repositorio Git |
+| `<leader>hr` | Descartar el cambio, también Visual | Repositorio Git |
+| `<leader>hS` | Preparar todo el archivo | Repositorio Git |
+| `<leader>hR` | Descartar todo lo del archivo | Repositorio Git |
+| `<leader>hu` | Deshacer el último stage | Repositorio Git |
+| `<leader>hd` | Diff contra el índice | Repositorio Git |
+| `<leader>hD` | Diff contra el commit anterior | Repositorio Git |
+| `<leader>hb` | Quién escribió la línea | Repositorio Git |
+| `<leader>htb` | Blame en línea, activar o quitar | Repositorio Git |
+| `<leader>htd` | Ver las líneas borradas, activar o quitar | Repositorio Git |
+
+### GitHub
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>Gi` | Issues abiertas |
+| `<leader>Ga` | Todas las issues |
+| `<leader>Gp` | Pull requests abiertas |
+| `<leader>GP` | Todas las pull requests |
+
+## LSP, formato y lint
+
+| Atajo | Acción |
+| --- | --- |
+| `K` | Documentación |
+| `gd` | Definición |
+| `gr` | Referencias (espera un instante, por los atajos `gr…`) |
+| `gri` | Implementaciones |
+| `grt` | Definición del tipo |
+| `gO` | Símbolos del documento |
+| `<leader>rn` | Renombrar (también `grn`) |
+| `grn` | Renombrar |
+| `<leader>ca` | Acciones de código (también `gra`) |
+| `gra` | Acciones de código |
+| `<leader>ld` | Detalle del diagnóstico |
+| `[d` | Diagnóstico anterior |
+| `]d` | Diagnóstico siguiente |
+| `<leader>lq` | Lista de diagnósticos |
+| `<leader>lh` | Pistas de tipos, si el LSP las ofrece |
+| `<leader>lf` | Formatear archivo o selección |
+| `<leader>lF` | Ver si se formatea al guardar y con qué |
 | `<leader>lb` | Formatear con Biome |
 | `<leader>lp` | Formatear con Prettier |
+| `<leader>ll` | Lanzar el linter |
+| `<leader>li` | Linters que están corriendo en este momento |
 
-## Ejecutar codigo
+### Según el lenguaje
 
-| Atajo | Accion | Cuándo usarlo |
+| Atajo | Acción | Dónde |
 | --- | --- | --- |
-| `<leader>x` | Ejecuta archivo inline | Resultado rapido, vuelve al editor con Enter |
-| `<leader>xx` | Ejecuta archivo en terminal flotante | Recomendado para programar y ver salida persistente |
-| `<leader>vd` | Ejecuta `npm run dev` en split | Proyectos Vite/frontend |
-| `<C-t>` | Abre/cierra terminal flotante | Terminal manual |
-| `<leader>tt` | Toggle terminal | Alternativa explicita a `<C-t>` |
-| `<leader>tq` | Cierra terminal | Cuando quieres limpiar pantalla |
+| `<leader>ci` | Añadir imports que faltan | TypeScript y JavaScript |
+| `<leader>cu` | Quitar lo que no se usa | TypeScript y JavaScript |
+| `<leader>cO` | Ordenar imports | TypeScript, Python, Java |
+| `<leader>cx` | Corregir todo con ruff | Python |
+| `<leader>cv` | Extraer a variable | Java |
+| `<leader>cm` | Extraer a método (Visual) | Java |
+| `<leader>bf` | Formatear con Biome | Proyectos con `biome.json` |
+| `<leader>bo` | Ordenar imports con Biome | Proyectos con `biome.json` |
+| `<leader>bx` | Corregir todo con Biome | Proyectos con `biome.json` |
 
-El ejecutor de archivo soporta Python, JavaScript, TypeScript, Lua, Bash, Java, Rust, SQL y HTML. Para Rust, si encuentra `Cargo.toml`, intenta usar `cargo run --bin`; si no, cae a `rustc`.
+`:BiomeInit` crea un `biome.json` básico.
 
-## SnipRun
+### Rust
 
-| Atajo | Accion |
+| Atajo | Acción | Dónde |
+| --- | --- | --- |
+| `<leader>ca` | Acciones de código de rust-analyzer | Rust |
+| `<leader>Rr` | Elegir qué ejecutar | Rust |
+| `<leader>RR` | Repetir la última ejecución | Rust |
+| `<leader>Rt` | Elegir qué test ejecutar | Rust |
+| `<leader>RT` | Repetir el último test | Rust |
+| `<leader>Rg` | Elegir qué depurar | Rust |
+| `<leader>RG` | Repetir la última depuración | Rust |
+| `<leader>Rb` | `cargo build` | Rust |
+| `<leader>Rx` | `cargo run` | Rust |
+| `<leader>Rs` | `cargo test` | Rust |
+| `<leader>RC` | `cargo clippy` | Rust |
+| `<leader>Rc` | Comprobar con clippy sin salir del editor | Rust |
+| `<leader>Rd` | Ver diagnóstico | Rust |
+| `<leader>Rj` | Diagnóstico siguiente | Rust |
+| `<leader>Rk` | Diagnóstico anterior | Rust |
+| `<leader>Rq` | Lista de diagnósticos | Rust |
+
+## LaTeX
+
+Solo en archivos `.tex`. El prefijo es `\`.
+
+| Atajo | Acción | Dónde |
+| --- | --- | --- |
+| `\ll` | Compilar (repetir mientras compila lo detiene) | `.tex` |
+| `\lL` | Compilar la selección (Visual) | `.tex` |
+| `\lv` | Ver el PDF (el salto a la línea actual solo está garantizado con Okular) | `.tex` |
+| `\le` | Ver errores de compilación | `.tex` |
+| `\lw` | Activar o quitar compilar al guardar (apagado por defecto) | `.tex` |
+| `\lc` | Limpiar archivos auxiliares | `.tex` |
+| `\lt` | Índice del documento | `.tex` |
+| `cse` | Cambiar el entorno que rodea | `.tex` |
+| `dse` | Borrar el entorno que rodea | `.tex` |
+| `tss` | Poner o quitar el asterisco del entorno | `.tex` |
+| `tse` | Alternar entre tipos de entorno (p. ej. listas) | `.tex` |
+| `]]` | Siguiente sección | `.tex` |
+| `[[` | Sección anterior | `.tex` |
+
+- Objetos de texto: `ie` / `ae` (entorno), `i$` / `a$` (fórmula), `ic` / `ac` (comando).
+- Compila con `tectonic`. La primera compilación descarga paquetes y necesita red.
+- El autocompletado y la navegación los da `texlab`.
+- Búsqueda inversa (del PDF al editor) en Okular: `Settings > Configure Okular > Editor >
+  Custom Text Editor`, con `nvim --headless -c "VimtexInverseSearch %l '%f'"`.
+  Luego `Shift + click` en modo navegación.
+
+## Mermaid, Markdown e imágenes
+
+| Atajo | Acción | Dónde |
+| --- | --- | --- |
+| `<leader>mr` | Alternar modo lectura | Markdown |
+| `K` | Ver el diagrama del bloque mermaid en una pestaña | Markdown |
+| `K` | Vista previa del diagrama en un split (`q` la cierra) | `.mmd` y `.mermaid` |
+| `<leader>ip` | Ver la imagen cuya ruta está bajo el cursor (`q` cierra) | Cualquiera |
+| `<leader>zi` | Optimizar la imagen o carpeta | Imagen u Oil |
+| `<leader>zI` | Optimizar eligiendo formato, calidad y ancho | Imagen u Oil |
+| `<leader>za` | Insertar arte ASCII a partir de una imagen | Cualquiera |
+
+- En Markdown, los bloques `mermaid` y las fórmulas `$...$` / `$$...$$` se dibujan en el
+  propio texto (Kitty, WezTerm o Ghostty).
+- Si el terminal no dibuja imágenes, `<leader>ip` abre el visor del sistema.
+- `<leader>zi`, `<leader>zI` y `<leader>za` necesitan las herramientas de LazaroBox.
+
+### PDF y vídeo
+
+| Atajo | Acción |
 | --- | --- |
-| `<leader>r` | Ejecutar linea actual |
-| Visual + `<leader>r` | Ejecutar seleccion |
-| `<leader>rr` | Operador de ejecucion |
-| `<leader>rf` | Ejecutar archivo completo |
-| `<leader>rc` | Cerrar resultado de SnipRun |
-| `<leader>ri` | Info de SnipRun |
-| `<leader>rl` | Modo live |
+| `<leader>mp` | Abrir el PDF actual en un visor externo |
+| `<leader>mv` | Abrir el vídeo actual en un reproductor externo |
 
-## Iron REPL
+Al abrir un PDF o un vídeo en Neovim, se lanza solo en la aplicación externa.
 
-| Atajo | Accion |
+## Bases de datos
+
+| Atajo | Acción |
 | --- | --- |
-| `<leader>py` | Abrir REPL Python |
-| `<leader>js` | Abrir REPL JavaScript |
-| `<leader>ts` | Abrir REPL TypeScript |
-| `<leader>ir` | Reiniciar REPL |
-| `<leader>ih` | Ocultar REPL |
-| `<space>sl` | Enviar linea al REPL |
-| `<space>sc` | Enviar movimiento o seleccion |
-| `<space>sf` | Enviar archivo completo |
-| `<space>sp` | Enviar parrafo |
-| `<space>su` | Enviar desde inicio hasta cursor |
-| `<space>cl` | Limpiar REPL |
-| `<space>sq` | Salir del REPL |
+| `<leader>Du` | Mostrar u ocultar el panel |
+| `<leader>Da` | Añadir una conexión |
+| `<leader>Df` | Localizar el archivo actual en el panel |
 
-## Git y GitHub
+## IA
 
-| Atajo | Accion |
+| Atajo | Acción |
 | --- | --- |
-| `<leader>gs` | Git status |
-| `<leader>gc` | Git commit |
-| `<leader>gca` | Git commit amend |
-| `<leader>gp` | Git push |
-| `<leader>gP` | Git pull |
-| `<leader>gf` | Git fetch |
-| `<leader>gd` | Git diff |
-| `<leader>gb` | Git blame |
-| `<leader>gl` | Git log corto |
-| `<leader>gL` | Git log completo |
-| `<leader>gB` | Git branches |
-| `<leader>gco` | Git checkout |
-| `<leader>ga` | Git add archivo actual |
-| `<leader>gA` | Git add todo |
-| `<leader>gss` | Git stash |
-| `<leader>gsp` | Git stash pop |
-| `<leader>gm` | Git merge |
-| `<leader>gr` | Git rebase |
-| `<leader>go` | Abrir en GitHub/browser |
-| `<leader>Gi` | GitHub issues abiertos |
-| `<leader>Ga` | GitHub issues todos |
-| `<leader>Gp` | GitHub pull requests abiertos |
-| `<leader>GP` | GitHub pull requests todos |
+| `<leader>ac` | Abrir o cerrar Claude |
+| `<leader>as` | Enviar la selección a Claude (Visual) |
+| `<leader>cot` | Chat de CodeCompanion |
+| `<leader>coc` | Chat de CodeCompanion con Claude |
+| `<leader>coa` | Menú de acciones de CodeCompanion |
+| `<leader>coi` | Pedir un cambio en línea |
 
-## Harpoon y hunks
+### OpenCode
 
-| Atajo | Accion |
+`<leader>Og` carga el plugin; a partir de ahí aparecen el resto (sus descripciones
+vienen en inglés). Pulsa `<leader>O` y espera para verlos todos.
+
+| Atajo | Acción |
 | --- | --- |
-| `<leader>ha` | Anadir archivo a Harpoon |
-| `<leader>hh` | Menu de Harpoon |
-| `<leader>1` ... `<leader>4` | Saltar a archivo Harpoon 1-4 |
-| `<leader>hn` | Siguiente archivo Harpoon |
-| `<leader>hp` | Archivo anterior Harpoon |
-| `]h` | Siguiente hunk |
-| `[h` | Hunk anterior |
-| `<leader>hs` | Stage hunk |
-| `<leader>hr` | Reset hunk |
-| `<leader>hS` | Stage buffer |
-| `<leader>hR` | Reset buffer |
-| `<leader>hu` | Undo stage hunk |
-| `<leader>hP` | Preview hunk |
-| `<leader>hd` | Diff this |
-| `<leader>hD` | Diff contra `~` |
-| `<leader>hb` | Blame line completo |
-| `<leader>htb` | Toggle blame line |
-| `<leader>htd` | Toggle deleted |
+| `<leader>Og` | Abrir o cerrar |
+| `<leader>Oi` | Escribir una petición |
+| `<leader>Os` | Elegir sesión |
+| `<leader>Od` | Ver los cambios (diff) |
+| `<leader>Oc` | Cerrar el diff |
+| `<leader>Oq` | Cerrar la ventana |
 
-## AI y documentacion
+## Terminal
 
-| Atajo | Accion |
+| Atajo | Acción |
 | --- | --- |
-| `<leader>ac` | Toggle Claude |
-| Visual + `<leader>as` | Enviar seleccion a Claude |
-| `<leader>aa` | Preguntar a Avante |
-| Visual + `<leader>aa` | Preguntar a Avante sobre seleccion |
-| Visual + `<leader>ae` | Editar seleccion con Avante |
-| `<leader>at` | Toggle sidebar Avante |
-| `<leader>ar` | Refrescar Avante |
-| `<leader>af` | Enfocar sidebar Avante |
-| `<leader>cd` | Generar doc de funcion actual |
-| `<leader>cD` | Generar doc de clase/tipo |
-| `<leader>cf` | Generar doc de archivo |
+| `<C-t>` | Abrir u ocultar |
+| `<leader>tt` | Abrir u ocultar |
+| `<leader>tq` | Lo mismo que `<leader>tt`: alterna, no destruye la terminal |
 
-## Rust
+Dentro de la terminal:
 
-Estos keymaps son buffer-locales: aparecen en buffers Rust cuando `rustaceanvim` se adjunta.
-
-| Atajo | Accion |
+| Atajo | Acción |
 | --- | --- |
-| `<leader>Rd` | Ver diagnostico Rust |
-| `<leader>Rj` | Siguiente diagnostico Rust |
-| `<leader>Rk` | Diagnostico Rust anterior |
-| `<leader>Rq` | Lista de diagnosticos Rust |
-| `<leader>Rc` | Ejecutar `RustLsp flyCheck run` |
+| `<Esc>` | Salir al modo normal |
+| `<C-t>` | Ocultar |
+| `<C-q>` | Ocultar |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Ir a otra ventana |
 
-## Media y web
+## Ventanas y archivos abiertos
 
-| Atajo | Accion |
+| Atajo | Acción |
 | --- | --- |
-| `<leader>Ls` | Iniciar live-server y abrir navegador en `http://localhost:5500` |
-| `<leader>Lx` | Detener live-server |
-| `<leader>mp` | Abrir PDF externo |
-| `<leader>mv` | Abrir video externo |
-| `<leader>ip` | Previsualizar imagen bajo el cursor |
+| `<leader>wv` | Dividir en vertical |
+| `<leader>wh` | Dividir en horizontal |
+| `<leader>wq` | Cerrar la ventana |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Ir a la ventana izquierda, abajo, arriba, derecha |
+| `<C-Up>` | Aumentar la altura |
+| `<C-Down>` | Reducir la altura |
+| `<Tab>` | Siguiente archivo abierto (también `gb`) |
+| `<S-Tab>` | Archivo anterior (también `gB`) |
+| `gb` | Siguiente archivo abierto |
+| `gB` | Archivo anterior |
+| `<leader>b1` `<leader>b2` `<leader>b3` `<leader>b4` `<leader>b5` | Ir al archivo 1 a 5 |
+| `<leader>bc` | Cerrar el archivo actual |
 
-## Terminal mode
+## Comandos útiles
 
-| Atajo | Accion |
-| --- | --- |
-| `<Esc>` | Salir de modo terminal |
-| `<C-t>` | Cerrar/ocultar terminal |
-| `<C-q>` | Cerrar terminal |
-| `<C-h>` | Ir a ventana izquierda |
-| `<C-j>` | Ir a ventana inferior |
-| `<C-k>` | Ir a ventana superior |
-| `<C-l>` | Ir a ventana derecha |
+- `:Atajos`, `:Keymaps`
+- `:Lazy` (plugins), `:Mason` (LSP y herramientas)
+- `:checkhealth lazarobox`
+- `:OpenPDF`, `:OpenVideo`
 
-## Politica para nuevos keymaps
+## Política para nuevos atajos
 
-1. Todo keymap nuevo debe tener `desc` clara.
-2. No reutilices un prefijo si ya pertenece a otra area.
-3. Si un plugin ya registra un grupo, documentalo aqui o cambialo antes de anadir otro.
-4. Ejecuta `<leader>fk` y busca el atajo antes de crear uno nuevo.
-5. Si hay conflicto, primero decide que comportamiento debe quedarse; despues documenta.
+1. Todo atajo nuevo lleva `desc` en español, con el formato "Área: acción".
+2. No reutilices un prefijo que ya pertenece a otra área.
+3. Antes de crear uno, búscalo con `<leader>fk` para evitar choques.
+4. Actualiza esta guía.

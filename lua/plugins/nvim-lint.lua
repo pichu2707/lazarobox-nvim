@@ -52,7 +52,7 @@ return {
     })
 
     -- Keymaps
-    vim.keymap.set('n', '<leader>ll', run_lint, { desc = 'Trigger linting for current file' })
+    vim.keymap.set('n', '<leader>ll', run_lint, { desc = 'Lint: analizar el archivo actual' })
 
     vim.keymap.set('n', '<leader>li', function()
       local linters = require('lint').get_running()
@@ -61,6 +61,6 @@ return {
       else
         print('Running linters: ' .. table.concat(linters, ', '))
       end
-    end, { desc = 'Show running linters' })
+    end, { desc = 'Lint: ver linters en ejecución ahora' })
   end,
 }

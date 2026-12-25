@@ -64,25 +64,21 @@ return {
 				async = false,
 				timeout_ms = 1000,
 			})
-		end, { desc = "LSP: Format file or range" })
+		end, { desc = "Formato: archivo o selección" })
 
 		-- Toggle formato automático
 		vim.keymap.set("n", "<leader>lF", function()
-			if conform.will_fallback_lsp() then
-				print("Format on save: ON (LSP fallback)")
-			else
-				print("Format on save: ON (conform)")
-			end
-		end, { desc = "LSP: Check format on save status" })
+			require("lazarobox.format_status").report()
+		end, { desc = "Formato: ver estado al guardar y formateadores" })
 
 		-- Formatear solo con Biome
 		vim.keymap.set("n", "<leader>lb", function()
 			conform.format({ formatters = { "biome" } })
-		end, { desc = "LSP: Format with Biome" })
+		end, { desc = "Formato: solo con Biome" })
 
 		-- Formatear solo con Prettier
 		vim.keymap.set("n", "<leader>lp", function()
 			conform.format({ formatters = { "prettier" } })
-		end, { desc = "LSP: Format with Prettier" })
+		end, { desc = "Formato: solo con Prettier" })
 	end,
 }

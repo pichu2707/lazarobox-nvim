@@ -7,7 +7,7 @@ return {
 	keys = {
 		-- Stub de lazy: al pulsarlo carga el plugin, que entonces registra su
 		-- propio set <leader>O* (incluida esta tecla) desde keymap_prefix.
-		{ "<leader>Og", "<cmd>Opencode<cr>", desc = "Toggle OpenCode" },
+		{ "<leader>Og", "<cmd>Opencode<cr>", desc = "OpenCode: abrir o cerrar la ventana" },
 	},
 	opts = {
 		-- Oil se queda con <leader>o. Cambiar el prefijo reubica de una vez los
@@ -19,11 +19,11 @@ return {
 				-- <tab> por defecto llama toggle_pane que rompe con winfixbuf (E1513)
 				-- Se mueve a <C-Tab> para no colisionar con navegación de buffers
 				['<tab>'] = false,
-				['<C-Tab>'] = { 'toggle_pane', mode = { 'n' }, desc = 'Toggle input/output panes' },
+				['<C-Tab>'] = { 'toggle_pane', mode = { 'n' }, desc = 'OpenCode: alternar entre entrada y salida' },
 			},
 			input_window = {
 				['<tab>'] = false,
-				['<C-Tab>'] = { 'toggle_pane', mode = { 'n' }, desc = 'Toggle input/output panes', defer_to_completion = true },
+				['<C-Tab>'] = { 'toggle_pane', mode = { 'n' }, desc = 'OpenCode: alternar entre entrada y salida', defer_to_completion = true },
 			},
 		},
 	},

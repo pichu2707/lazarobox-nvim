@@ -169,9 +169,9 @@ function M.insert_ascii()
 end
 
 function M.setup()
-	vim.keymap.set("n", "<leader>zi", M.optimize, { desc = "LazaroBox: optimize image (cursor)" })
-	vim.keymap.set("n", "<leader>zI", M.optimize_with_options, { desc = "LazaroBox: optimize image with options" })
-	vim.keymap.set("n", "<leader>za", M.insert_ascii, { desc = "LazaroBox: insert ASCII art from image" })
+	vim.keymap.set("n", "<leader>zi", M.optimize, { desc = "LazaroBox: optimizar imagen o carpeta" })
+	vim.keymap.set("n", "<leader>zI", M.optimize_with_options, { desc = "LazaroBox: optimizar eligiendo formato y calidad" })
+	vim.keymap.set("n", "<leader>za", M.insert_ascii, { desc = "LazaroBox: insertar arte ASCII de una imagen" })
 end
 
 return M

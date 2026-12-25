@@ -22,14 +22,14 @@ return {
 					local opts = function(desc)
 						return { buffer = bufnr, desc = desc }
 					end
-					vim.keymap.set("n", "<leader>cO", jdtls.organize_imports, opts("Java: organize imports"))
-					vim.keymap.set("n", "<leader>cv", jdtls.extract_variable, opts("Java: extract variable"))
+					vim.keymap.set("n", "<leader>cO", jdtls.organize_imports, opts("Java: ordenar imports"))
+					vim.keymap.set("n", "<leader>cv", jdtls.extract_variable, opts("Java: extraer a variable"))
 					vim.keymap.set("x", "<leader>cv", function()
 						jdtls.extract_variable(true)
-					end, opts("Java: extract variable"))
+					end, opts("Java: extraer a variable"))
 					vim.keymap.set("x", "<leader>cm", function()
 						jdtls.extract_method(true)
-					end, opts("Java: extract method"))
+					end, opts("Java: extraer a método"))
 				end,
 			})
 		end

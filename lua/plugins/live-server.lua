@@ -12,9 +12,9 @@ return {
 					vim.fn.jobstart({ "xdg-open", "http://localhost:5500" }, { detach = true })
 				end, 500)
 			end,
-			desc = "Start live server + open browser",
+			desc = "Servidor: iniciar live-server y abrir navegador",
 		},
-		{ "<leader>Lx", "<cmd>LiveServerStop<CR>", desc = "Stop live server" },
+		{ "<leader>Lx", "<cmd>LiveServerStop<CR>", desc = "Servidor: detener live-server" },
 	},
 	config = function()
 		require("live-server").setup({

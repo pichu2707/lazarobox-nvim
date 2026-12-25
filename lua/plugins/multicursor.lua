@@ -16,33 +16,33 @@ return {
 		local set = vim.keymap.set
 		local nx = { "n", "x" }
 
-		set(nx, "<C-n>", function() mc.matchAddCursor(1) end, { desc = "Multicursor: Add next match" })
+		set(nx, "<C-n>", function() mc.matchAddCursor(1) end, { desc = "Multicursor: añadir en la siguiente coincidencia" })
 
-		set(nx, "<leader>Mn", function() mc.matchAddCursor(1) end, { desc = "Add next match" })
-		set(nx, "<leader>MN", function() mc.matchAddCursor(-1) end, { desc = "Add previous match" })
-		set(nx, "<leader>Ms", function() mc.matchSkipCursor(1) end, { desc = "Skip next match" })
-		set(nx, "<leader>MS", function() mc.matchSkipCursor(-1) end, { desc = "Skip previous match" })
-		set(nx, "<leader>Ma", mc.matchAllAddCursors, { desc = "Add cursor on all matches" })
-		set(nx, "<leader>Mj", function() mc.lineAddCursor(1) end, { desc = "Add cursor below" })
-		set(nx, "<leader>Mk", function() mc.lineAddCursor(-1) end, { desc = "Add cursor above" })
-		set(nx, "<leader>Mt", mc.toggleCursor, { desc = "Toggle cursor" })
+		set(nx, "<leader>Mn", function() mc.matchAddCursor(1) end, { desc = "Multicursor: añadir en la siguiente coincidencia" })
+		set(nx, "<leader>MN", function() mc.matchAddCursor(-1) end, { desc = "Multicursor: añadir en la coincidencia anterior" })
+		set(nx, "<leader>Ms", function() mc.matchSkipCursor(1) end, { desc = "Multicursor: saltar la siguiente coincidencia" })
+		set(nx, "<leader>MS", function() mc.matchSkipCursor(-1) end, { desc = "Multicursor: saltar la coincidencia anterior" })
+		set(nx, "<leader>Ma", mc.matchAllAddCursors, { desc = "Multicursor: cursor en todas las coincidencias" })
+		set(nx, "<leader>Mj", function() mc.lineAddCursor(1) end, { desc = "Multicursor: añadir cursor abajo" })
+		set(nx, "<leader>Mk", function() mc.lineAddCursor(-1) end, { desc = "Multicursor: añadir cursor arriba" })
+		set(nx, "<leader>Mt", mc.toggleCursor, { desc = "Multicursor: poner o quitar cursor" })
 
-		set("n", "<C-LeftMouse>", mc.handleMouse, { desc = "Multicursor: Toggle cursor" })
-		set("n", "<C-LeftDrag>", mc.handleMouseDrag)
-		set("n", "<C-LeftRelease>", mc.handleMouseRelease)
+		set("n", "<C-LeftMouse>", mc.handleMouse, { desc = "Multicursor: poner o quitar cursor con el ratón" })
+		set("n", "<C-LeftDrag>", mc.handleMouseDrag, { desc = "Multicursor: arrastrar con el ratón" })
+		set("n", "<C-LeftRelease>", mc.handleMouseRelease, { desc = "Multicursor: soltar el ratón" })
 
 		-- Only active while there are multiple cursors.
 		mc.addKeymapLayer(function(layerSet)
-			layerSet(nx, "<Left>", mc.prevCursor)
-			layerSet(nx, "<Right>", mc.nextCursor)
-			layerSet(nx, "<leader>Mx", mc.deleteCursor)
+			layerSet(nx, "<Left>", mc.prevCursor, { desc = "Multicursor: cursor anterior" })
+			layerSet(nx, "<Right>", mc.nextCursor, { desc = "Multicursor: cursor siguiente" })
+			layerSet(nx, "<leader>Mx", mc.deleteCursor, { desc = "Multicursor: quitar el cursor actual" })
 			layerSet("n", "<Esc>", function()
 				if not mc.cursorsEnabled() then
 					mc.enableCursors()
 				else
 					mc.clearCursors()
 				end
-			end)
+			end, { desc = "Multicursor: reactivar o quitar cursores" })
 		end)
 	end,
 }

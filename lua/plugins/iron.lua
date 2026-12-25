@@ -47,10 +47,33 @@ return {
     }
 
     -- Custom keymaps para JavaScript específicamente
-    vim.keymap.set('n', '<leader>js', ':IronRepl javascript<CR>', { desc = 'Start JavaScript REPL' })
-    vim.keymap.set('n', '<leader>py', ':IronRepl python<CR>', { desc = 'Start Python REPL' })
-    vim.keymap.set('n', '<leader>ts', ':IronRepl typescript<CR>', { desc = 'Start TypeScript REPL' })
-    vim.keymap.set('n', '<leader>ir', ':IronRestart<CR>', { desc = 'Restart REPL' })
-    vim.keymap.set('n', '<leader>ih', ':IronHide<CR>', { desc = 'Hide REPL' })
+    -- iron names its own maps iron_repl_* with no option to change it: rewrite
+    -- only the description and keep each mapping as iron defined it
+    for _, map in ipairs({
+      { 'n', 'sc', 'REPL: enviar movimiento' },
+      { 'v', 'sc', 'REPL: enviar selección' },
+      { 'n', 'sf', 'REPL: enviar archivo completo' },
+      { 'n', 'sl', 'REPL: enviar línea' },
+      { 'n', 'sm', 'REPL: reenviar el último bloque' },
+      { 'n', 'sp', 'REPL: enviar párrafo' },
+      { 'n', 'su', 'REPL: enviar desde el inicio hasta el cursor' },
+      { 'n', 's<cr>', 'REPL: mandar Enter' },
+      { 'n', 's<space>', 'REPL: interrumpir (Ctrl+C)' },
+      { 'n', 'sq', 'REPL: cerrar' },
+      { 'n', 'cl', 'REPL: limpiar pantalla' },
+    }) do
+      local mode, suffix, desc = unpack(map)
+      local current = vim.fn.maparg('<space>' .. suffix, mode, false, true)
+      if current.lhs then
+        current.desc = desc
+        vim.fn.mapset(current)
+      end
+    end
+
+    vim.keymap.set('n', '<leader>js', ':IronRepl javascript<CR>', { desc = 'REPL: abrir JavaScript (node)' })
+    vim.keymap.set('n', '<leader>py', ':IronRepl python<CR>', { desc = 'REPL: abrir Python' })
+    vim.keymap.set('n', '<leader>ts', ':IronRepl typescript<CR>', { desc = 'REPL: abrir TypeScript (ts-node)' })
+    vim.keymap.set('n', '<leader>ir', ':IronRestart<CR>', { desc = 'REPL: reiniciar' })
+    vim.keymap.set('n', '<leader>ih', ':IronHide<CR>', { desc = 'REPL: ocultar' })
   end,
 }

@@ -5,6 +5,11 @@ return {
 	},
 	opts = function()
 		return {
+			-- snacks.image renders mermaid inline; this plugin only serves K
+			events = {
+				render_buffer = {},
+				clear_buffer = {},
+			},
 			integrations = {
 				require("diagram.integrations.markdown"),
 			},
@@ -24,7 +29,7 @@ return {
 			end,
 			mode = "n",
 			ft = { "markdown" },
-			desc = "Show diagram in new tab",
+			desc = "Mermaid: ver diagrama en una pestaña",
 		},
 	},
 }

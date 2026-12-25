@@ -36,9 +36,9 @@ return {
 		},
 	},
 	keys = {
-		{ "<leader>cot", "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion: Toggle Chat" },
-		{ "<leader>coa", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion: Actions" },
-		{ "<leader>coi", "<cmd>CodeCompanion<cr>", desc = "CodeCompanion: Inline" },
-		{ "<leader>coc", "<cmd>CodeCompanionChat anthropic<cr>", desc = "CodeCompanion: Chat Claude" },
+		{ "<leader>cot", "<cmd>CodeCompanionChat Toggle<cr>", desc = "IA: abrir o cerrar chat (CodeCompanion)" },
+		{ "<leader>coa", "<cmd>CodeCompanionActions<cr>", desc = "IA: menú de acciones (CodeCompanion)" },
+		{ "<leader>coi", "<cmd>CodeCompanion<cr>", desc = "IA: pedir en línea (CodeCompanion)" },
+		{ "<leader>coc", "<cmd>CodeCompanionChat anthropic<cr>", desc = "IA: chat con Claude (CodeCompanion)" },
 	},
 }

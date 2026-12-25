@@ -56,8 +56,8 @@ return {
 
     -- Keymaps
     local builtin = require('telescope.builtin')
-    vim.api.nvim_create_user_command('Keymaps', builtin.keymaps, { desc = 'Search keymaps' })
-    vim.keymap.set('n', '<leader>fk', builtin.keymaps, { desc = 'Find: Keymaps' })
+    vim.api.nvim_create_user_command('Keymaps', builtin.keymaps, { desc = 'Buscar atajos' })
+    vim.keymap.set('n', '<leader>fk', builtin.keymaps, { desc = 'Buscar: atajos de teclado' })
 
     -- Most find/git pickers live in snacks.nvim. Keep Telescope for keymap discovery.
   end,

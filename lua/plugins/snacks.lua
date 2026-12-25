@@ -186,42 +186,42 @@ return {
 			function()
 				Snacks.picker.smart()
 			end,
-			desc = "Smart Find Files",
+			desc = "Buscar: archivos (inteligente)",
 		},
 		{
 			"<leader>,",
 			function()
 				Snacks.picker.buffers()
 			end,
-			desc = "Buffers",
+			desc = "Buscar: archivos abiertos (buffers)",
 		},
 		{
 			"<leader>/",
 			function()
 				Snacks.picker.grep()
 			end,
-			desc = "Grep",
+			desc = "Buscar: texto en el proyecto",
 		},
 		{
 			"<leader>:",
 			function()
 				Snacks.picker.command_history()
 			end,
-			desc = "Command History",
+			desc = "Buscar: historial de comandos",
 		},
 		{
 			"<leader>n",
 			function()
 				Snacks.picker.notifications()
 			end,
-			desc = "Notification History",
+			desc = "Buscar: historial de notificaciones",
 		},
 		{
 			"<leader>e",
 			function()
 				Snacks.explorer()
 			end,
-			desc = "File Explorer",
+			desc = "Archivos: explorador lateral",
 		},
 		-- find
 		{
@@ -229,42 +229,42 @@ return {
 			function()
 				Snacks.picker.buffers()
 			end,
-			desc = "Buffers",
+			desc = "Buscar: archivos abiertos (buffers)",
 		},
 		{
 			"<leader>fc",
 			function()
 				Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
 			end,
-			desc = "Find Config File",
+			desc = "Buscar: archivo de la configuración",
 		},
 		{
 			"<leader>ff",
 			function()
 				Snacks.picker.files()
 			end,
-			desc = "Find Files",
+			desc = "Buscar: archivos",
 		},
 		{
 			"<leader>fg",
 			function()
 				Snacks.picker.git_files()
 			end,
-			desc = "Find Git Files",
+			desc = "Buscar: archivos de Git",
 		},
 		{
 			"<leader>fp",
 			function()
 				Snacks.picker.projects()
 			end,
-			desc = "Projects",
+			desc = "Buscar: proyectos",
 		},
 		{
 			"<leader>fr",
 			function()
 				Snacks.picker.recent()
 			end,
-			desc = "Recent",
+			desc = "Buscar: archivos recientes",
 		},
 		-- GitHub pickers. Fugitive owns <leader>g for local Git commands.
 		{
@@ -272,28 +272,28 @@ return {
 			function()
 				Snacks.picker.gh_issue()
 			end,
-			desc = "GitHub Issues (open)",
+			desc = "GitHub: issues abiertas",
 		},
 		{
 			"<leader>Ga",
 			function()
 				Snacks.picker.gh_issue({ state = "all" })
 			end,
-			desc = "GitHub Issues (all)",
+			desc = "GitHub: todas las issues",
 		},
 		{
 			"<leader>Gp",
 			function()
 				Snacks.picker.gh_pr()
 			end,
-			desc = "GitHub Pull Requests (open)",
+			desc = "GitHub: pull requests abiertas",
 		},
 		{
 			"<leader>GP",
 			function()
 				Snacks.picker.gh_pr({ state = "all" })
 			end,
-			desc = "GitHub Pull Requests (all)",
+			desc = "GitHub: todas las pull requests",
 		},
 		-- Grep
 		{
@@ -301,28 +301,28 @@ return {
 			function()
 				Snacks.picker.lines()
 			end,
-			desc = "Buffer Lines",
+			desc = "Buscar: líneas del archivo actual",
 		},
 		{
 			"<leader>sB",
 			function()
 				Snacks.picker.grep_buffers()
 			end,
-			desc = "Grep Open Buffers",
+			desc = "Buscar: texto en los archivos abiertos",
 		},
 		{
 			"<leader>sg",
 			function()
 				Snacks.picker.grep()
 			end,
-			desc = "Grep",
+			desc = "Buscar: texto en el proyecto",
 		},
 		{
 			"<leader>sw",
 			function()
 				Snacks.picker.grep_word()
 			end,
-			desc = "Visual selection or word",
+			desc = "Buscar: palabra o selección en el proyecto",
 			mode = { "n", "x" },
 		},
 
@@ -333,14 +333,14 @@ return {
 			function()
 				Snacks.picker.lsp_symbols()
 			end,
-			desc = "Symbols in file",
+			desc = "Buscar: símbolos del archivo",
 		},
 		{
 			"<leader>sS",
 			function()
 				Snacks.picker.lsp_workspace_symbols()
 			end,
-			desc = "Symbols in project",
+			desc = "Buscar: símbolos del proyecto",
 		},
 	},
 }

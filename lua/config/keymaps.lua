@@ -1,21 +1,21 @@
 -- Buffer navigation (legacy - BufferLine also provides <Tab>/<S-Tab>)
-vim.keymap.set("n", "gb", ":bn<CR>", { noremap = true, silent = true, desc = "Next buffer" })
-vim.keymap.set("n", "gB", ":bp<CR>", { noremap = true, silent = true, desc = "Previous buffer" })
+vim.keymap.set("n", "gb", ":bn<CR>", { noremap = true, silent = true, desc = "Buffers: siguiente" })
+vim.keymap.set("n", "gB", ":bp<CR>", { noremap = true, silent = true, desc = "Buffers: anterior" })
 -- Terminal manejado por toggleterm.nvim plugin
-vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>", { desc = "AI: Toggle Claude" })
-vim.keymap.set("v", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "AI: Send selection to Claude" })
+vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>", { desc = "IA: abrir o cerrar Claude" })
+vim.keymap.set("v", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "IA: enviar selección a Claude" })
 
 -- Avante mappings removed: the plugin is not installed (no spec under
 -- lua/plugins, absent from lazy-lock.json), so :AvanteAsk and friends only ever
 -- returned E492. The <leader>a "AI" group stays: claudecode.nvim uses it.
 
 -- Mover líneas de arriba/abajo (Modo Normal)
-vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { noremap = true, silent = true, desc = "Bajar una línea el código" })
-vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { noremap = true, silent = true, desc = "Subir una línea el código" })
+vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { noremap = true, silent = true, desc = "Editar: bajar la línea" })
+vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { noremap = true, silent = true, desc = "Editar: subir la línea" })
 
 -- Mover un bloque seleccionado (Modo Visual)
-vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { noremap = true, silent = true, desc = "Bajar bloque seleccionado" })
-vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { noremap = true, silent = true, desc = "Subir bloque seleccionado" })
+vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { noremap = true, silent = true, desc = "Editar: bajar la selección" })
+vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { noremap = true, silent = true, desc = "Editar: subir la selección" })
 
 -- Clipboard: no mappings needed. options.lua sets clipboard = "unnamedplus",
 -- which makes the unnamed register the "+" register, so plain y/Y/p/P already
@@ -24,19 +24,19 @@ vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { noremap = true, silent = true
 -- <leader>py for a full timeoutlen.
 
 -- Split windows
-vim.keymap.set("n", "<leader>wv", ":vsplit<CR>", { noremap = true, silent = true, desc = "Window: Split vertical" })
-vim.keymap.set("n", "<leader>wh", ":split<CR>", { noremap = true, silent = true, desc = "Window: Split horizontal" })
-vim.keymap.set("n", "<leader>wq", ":q<CR>", { noremap = true, silent = true, desc = "Window: Close" })
+vim.keymap.set("n", "<leader>wv", ":vsplit<CR>", { noremap = true, silent = true, desc = "Ventanas: dividir en vertical" })
+vim.keymap.set("n", "<leader>wh", ":split<CR>", { noremap = true, silent = true, desc = "Ventanas: dividir en horizontal" })
+vim.keymap.set("n", "<leader>wq", ":q<CR>", { noremap = true, silent = true, desc = "Ventanas: cerrar" })
 
 -- Navigate windows
-vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true, silent = true, desc = "Move to left window" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true, silent = true, desc = "Move to bottom window" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true, silent = true, desc = "Move to top window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true, desc = "Move to right window" })
+vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true, silent = true, desc = "Ventanas: ir a la izquierda" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true, silent = true, desc = "Ventanas: ir abajo" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true, silent = true, desc = "Ventanas: ir arriba" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true, desc = "Ventanas: ir a la derecha" })
 
 -- Code configured
 vim.keymap.set("n", "K", vim.lsp.buf.hover, {
-	desc = "LSP Hover documentation",
+	desc = "LSP: documentación del símbolo",
 })
 -- Snacks presents these in the same picker as the rest of the config, with a
 -- preview pane. vim.lsp.buf.* on its own dumps results into the quickfix list,
@@ -54,19 +54,19 @@ local function lsp_pick(picker, builtin)
 end
 
 vim.keymap.set("n", "gd", lsp_pick("lsp_definitions", vim.lsp.buf.definition), {
-	desc = "Go to definition",
+	desc = "LSP: ir a la definición",
 })
 
 vim.keymap.set("n", "gr", lsp_pick("lsp_references", vim.lsp.buf.references), {
-	desc = "Find references",
+	desc = "LSP: buscar referencias",
 })
 
 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, {
-	desc = "Rename symbol",
+	desc = "LSP: renombrar símbolo",
 })
 
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {
-	desc = "Code action",
+	desc = "LSP: acciones de código",
 })
 
 -- Run file based on filetype
@@ -191,7 +191,7 @@ local function run_current_file()
 	end
 end
 
-vim.keymap.set("n", "<leader>x", run_current_file, { desc = "Execute file inline" })
+vim.keymap.set("n", "<leader>x", run_current_file, { desc = "Ejecutar: archivo actual, salida en la línea de comandos" })
 
 -- Quick run with toggleterm (keeps terminal open)
 local function run_in_toggleterm()
@@ -248,32 +248,16 @@ local function run_in_toggleterm()
 	run_term:toggle()
 end
 
-vim.keymap.set("n", "<leader>X", run_in_toggleterm, { desc = "Execute file in terminal" })
+vim.keymap.set("n", "<leader>X", run_in_toggleterm, { desc = "Ejecutar: archivo actual en terminal flotante" })
 vim.keymap.set("n", "<leader>ip", function()
-	local src = vim.fn.expand("<cfile>")
-	if src == "" then
-		return
-	end
-
-	local base = vim.fn.expand("%:p:h")
-	local path = src
-	if not src:match("^https?://") and not src:match("^/") then
-		path = base .. "/" .. src
-	end
-
-	local ok, img = pcall(require, "snacks.image")
-	if ok and vim.fn.filereadable(path) == 1 then
-		pcall(img.open, path)
-	else
-		vim.fn.jobstart({ "xdg-open", path }, { detach = true })
-	end
-end, { desc = "Image: Preview under cursor" })
+	require("lazarobox.image_preview").preview()
+end, { desc = "Imagen: ver la ruta bajo el cursor" })
 
 -- LSP Diagnostics keymaps
-vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, { desc = "LSP: Show diagnostic details" })
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "LSP: Previous diagnostic" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "LSP: Next diagnostic" })
-vim.keymap.set("n", "<leader>lq", vim.diagnostic.setloclist, { desc = "LSP: List diagnostics" })
+vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, { desc = "LSP: ver detalle del diagnóstico" })
+vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "LSP: diagnóstico anterior" })
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "LSP: diagnóstico siguiente" })
+vim.keymap.set("n", "<leader>lq", vim.diagnostic.setloclist, { desc = "LSP: listar diagnósticos del archivo" })
 
 -- Vite dev server in split terminal
 vim.keymap.set("n", "<leader>vd", function()
@@ -285,17 +269,23 @@ vim.keymap.set("n", "<leader>vd", function()
 		auto_scroll = true,
 	})
 	vite_dev:toggle()
-end, { desc = "Terminal: Start Vite dev server" })
+end, { desc = "Servidor: ejecutar npm run dev en un panel" })
 
 -- Buffer navigation (Tab/S-Tab)
-vim.keymap.set("n", "<Tab>", ":bnext<CR>", { noremap = true, silent = true, desc = "Next buffer" })
-vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>", { noremap = true, silent = true, desc = "Previous buffer" })
-vim.keymap.set("n", "<leader>bc", ":bdelete<CR>", { noremap = true, silent = true, desc = "Buffer: Close" })
-vim.keymap.set("n", "<leader>b1", "<cmd>LualineBuffersJump 1<CR>", { desc = "Buffer: Go to 1" })
-vim.keymap.set("n", "<leader>b2", "<cmd>LualineBuffersJump 2<CR>", { desc = "Buffer: Go to 2" })
-vim.keymap.set("n", "<leader>b3", "<cmd>LualineBuffersJump 3<CR>", { desc = "Buffer: Go to 3" })
-vim.keymap.set("n", "<leader>b4", "<cmd>LualineBuffersJump 4<CR>", { desc = "Buffer: Go to 4" })
-vim.keymap.set("n", "<leader>b5", "<cmd>LualineBuffersJump 5<CR>", { desc = "Buffer: Go to 5" })
+vim.keymap.set("n", "<Tab>", ":bnext<CR>", { noremap = true, silent = true, desc = "Buffers: siguiente" })
+vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>", { noremap = true, silent = true, desc = "Buffers: anterior" })
+vim.keymap.set("n", "<leader>bc", ":bdelete<CR>", { noremap = true, silent = true, desc = "Buffers: cerrar el actual" })
+vim.keymap.set("n", "<leader>b1", "<cmd>LualineBuffersJump 1<CR>", { desc = "Buffers: ir al número 1" })
+vim.keymap.set("n", "<leader>b2", "<cmd>LualineBuffersJump 2<CR>", { desc = "Buffers: ir al número 2" })
+vim.keymap.set("n", "<leader>b3", "<cmd>LualineBuffersJump 3<CR>", { desc = "Buffers: ir al número 3" })
+vim.keymap.set("n", "<leader>b4", "<cmd>LualineBuffersJump 4<CR>", { desc = "Buffers: ir al número 4" })
+vim.keymap.set("n", "<leader>b5", "<cmd>LualineBuffersJump 5<CR>", { desc = "Buffers: ir al número 5" })
+
+-- <leader>H and :Atajos open the keymap guide
+require("lazarobox.guide").setup()
 
 -- Atajos de contexto del ecosistema LazaroBox (lazarobox-img, lazarobox-ascii)
 require("lazarobox.tools").setup()
+
+-- K previews the diagram in standalone .mmd / .mermaid buffers
+require("lazarobox.mermaid").setup()

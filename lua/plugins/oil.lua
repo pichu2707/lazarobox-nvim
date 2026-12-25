@@ -36,14 +36,14 @@ return {
     })
 
     -- Keymaps globales
-    vim.keymap.set("n", "<leader>o", "<cmd>Oil<cr>", { desc = "Open Oil file explorer" })
-    vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
+    vim.keymap.set("n", "<leader>o", "<cmd>Oil<cr>", { desc = "Archivos: abrir Oil (editar carpeta como texto)" })
+    vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Archivos: abrir la carpeta del archivo (Oil)" })
 
     -- Info útil para el usuario
     vim.api.nvim_create_autocmd("FileType", {
       pattern = "oil",
       callback = function()
-        vim.notify("Oil.nvim: '-' para editar nombres | 'D' para borrar | '<CR>' para guardar cambios", vim.log.levels.INFO, { title = "Oil" })
+        vim.notify("Edita la lista como texto (renombrar, dd para borrar) y guarda con :w | <CR> abre | '-' sube | g? ayuda", vim.log.levels.INFO, { title = "Oil" })
       end,
       once = true,
     })

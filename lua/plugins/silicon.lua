@@ -43,7 +43,7 @@ return {
 				end
 			end,
 			mode = "v",
-			desc = "Capture selection as code image",
+			desc = "Código: capturar la selección como imagen",
 		},
 	},
 	opts = {

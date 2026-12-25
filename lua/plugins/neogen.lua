@@ -11,21 +11,21 @@ return {
 			function()
 				require("neogen").generate()
 			end,
-			desc = "[C]ode [D]ocument current function",
+			desc = "Código: documentar la función actual",
 		},
 		{
 			"<leader>cD",
 			function()
 				require("neogen").generate({ type = "class" })
 			end,
-			desc = "[C]ode [D]ocument current class/type",
+			desc = "Código: documentar la clase o tipo",
 		},
 		{
 			"<leader>cf",
 			function()
 				require("neogen").generate({ type = "file" })
 			end,
-			desc = "[C]ode document [F]ile",
+			desc = "Código: documentar el archivo",
 		},
 	},
 	config = function()

@@ -42,16 +42,16 @@ return {
 					vim.bo[bufnr].formatexpr = "v:lua.vim.lsp.formatexpr()"
 					vim.keymap.set("n", "<leader>bf", function()
 						vim.lsp.buf.format({ async = true, name = "biome" })
-					end, { buffer = bufnr, desc = "Format with Biome LSP" })
+					end, { buffer = bufnr, desc = "Biome: formatear archivo" })
 				end
 
 				vim.keymap.set("n", "<leader>bo", source_action("source.organizeImports"), {
 					buffer = bufnr,
-					desc = "Organize imports with Biome",
+					desc = "Biome: ordenar imports",
 				})
 				vim.keymap.set("n", "<leader>bx", source_action("source.fixAll"), {
 					buffer = bufnr,
-					desc = "Fix all with Biome",
+					desc = "Biome: corregir todo lo posible",
 				})
 			end,
 		})
@@ -83,6 +83,6 @@ return {
 			local config_content = vim.json.encode(biome_config, { indent = 2 })
 			vim.fn.writefile(vim.split(config_content, "\n"), "biome.json")
 			print("Created biome.json configuration file")
-		end, { desc = "Create basic biome.json configuration" })
+		end, { desc = "Crear un biome.json básico" })
 	end,
 }

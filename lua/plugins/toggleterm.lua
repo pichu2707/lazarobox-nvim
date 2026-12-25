@@ -33,22 +33,22 @@ return {
     })
 
     -- Keymaps
-    vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<cr>", { desc = "Toggle terminal" })
-    vim.keymap.set("n", "<leader>tq", "<cmd>ToggleTerm<cr>", { desc = "Close terminal" })
+    vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<cr>", { desc = "Terminal: mostrar u ocultar" })
+    vim.keymap.set("n", "<leader>tq", "<cmd>ToggleTerm<cr>", { desc = "Terminal: mostrar u ocultar (igual que tt)" })
 
     -- Terminal mode shortcuts
-    vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
-    vim.keymap.set("t", "<C-t>", "<cmd>ToggleTerm<cr>", { desc = "Close terminal from terminal mode" })
-    vim.keymap.set("t", "<C-q>", "<cmd>ToggleTerm<cr>", { desc = "Close terminal (Ctrl+Q)" })
+    vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], { desc = "Terminal: salir al modo normal" })
+    vim.keymap.set("t", "<C-t>", "<cmd>ToggleTerm<cr>", { desc = "Terminal: mostrar u ocultar" })
+    vim.keymap.set("t", "<C-q>", "<cmd>ToggleTerm<cr>", { desc = "Terminal: ocultar (Ctrl+Q)" })
 
     -- Resize the current window; persist_size keeps the terminal height between toggles
-    vim.keymap.set({ "n", "t" }, "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-    vim.keymap.set({ "n", "t" }, "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
+    vim.keymap.set({ "n", "t" }, "<C-Up>", "<cmd>resize +2<cr>", { desc = "Ventanas: aumentar altura" })
+    vim.keymap.set({ "n", "t" }, "<C-Down>", "<cmd>resize -2<cr>", { desc = "Ventanas: reducir altura" })
 
     -- Navigation in terminal mode
-    vim.keymap.set("t", "<C-h>", [[<Cmd>wincmd h<CR>]], { desc = "Terminal left" })
-    vim.keymap.set("t", "<C-j>", [[<Cmd>wincmd j<CR>]], { desc = "Terminal down" })
-    vim.keymap.set("t", "<C-k>", [[<Cmd>wincmd k<CR>]], { desc = "Terminal up" })
-    vim.keymap.set("t", "<C-l>", [[<Cmd>wincmd l<CR>]], { desc = "Terminal right" })
+    vim.keymap.set("t", "<C-h>", [[<Cmd>wincmd h<CR>]], { desc = "Terminal: ir a la ventana izquierda" })
+    vim.keymap.set("t", "<C-j>", [[<Cmd>wincmd j<CR>]], { desc = "Terminal: ir a la ventana inferior" })
+    vim.keymap.set("t", "<C-k>", [[<Cmd>wincmd k<CR>]], { desc = "Terminal: ir a la ventana superior" })
+    vim.keymap.set("t", "<C-l>", [[<Cmd>wincmd l<CR>]], { desc = "Terminal: ir a la ventana derecha" })
   end,
 }
