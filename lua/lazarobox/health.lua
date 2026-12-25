@@ -85,10 +85,10 @@ local TOOLS = {
 	},
 	{
 		-- No esta en los repositorios de ninguna distro: va por npm global.
-		-- Lo usa diagram.nvim para renderizar bloques mermaid (tecla K en
-		-- markdown) y version.lua lo muestra en la pantalla de version.
+		-- Lo usan snacks.image (inline), diagram.nvim (tecla K en markdown),
+		-- lazarobox.mermaid (ficheros .mmd) y version.lua en la pantalla de version.
 		cmd = "mmdc",
-		why = "renderizar mermaid con K en markdown (diagram.nvim)",
+		why = "renderizar mermaid (snacks.image, K en markdown y en ficheros .mmd)",
 		npm = "@mermaid-js/mermaid-cli",
 	},
 	{
@@ -117,6 +117,30 @@ local DB_CLIENTS = {
 		why = "vim-dadbod (MariaDB/MySQL)",
 		alt = "mysql",
 		pkg = { default = "mariadb", apt = "mariadb-client", pacman = "mariadb-clients", zypper = "mariadb-client" },
+	},
+}
+
+-- LaTeX es OPCIONAL. Sin `default`: solo se listan los paquetes que existen
+-- (tectonic no esta en apt, dnf ni zypper); para el resto se enlaza la web.
+local LATEX_TOOLS = {
+	{
+		cmd = "tectonic",
+		why = "compilar .tex (VimTeX) y formulas inline (snacks.image)",
+		pkg = { pacman = "tectonic", brew = "tectonic" },
+		windows_hint = "scoop install tectonic",
+		url = "https://tectonic-typesetting.github.io/book/latest/installation/",
+	},
+	{
+		cmd = "texlab",
+		why = "LSP de LaTeX",
+		mason = "texlab",
+	},
+	{
+		cmd = "okular",
+		why = "visor de PDF con busqueda directa e inversa (VimTeX)",
+		pkg = { apt = "okular", pacman = "okular", dnf = "okular", zypper = "okular" },
+		windows_hint = "winget install KDE.Okular",
+		url = "https://okular.kde.org/download/",
 	},
 }
 
@@ -431,6 +455,41 @@ local function check_db_clients()
 end
 
 -- ---------------------------------------------------------------------------
+-- LaTeX (opcional)
+-- ---------------------------------------------------------------------------
+
+local function latex_advice(tool)
+	if tool.mason then
+		return (":MasonInstall %s"):format(tool.mason)
+	end
+	if is_windows() then
+		return tool.windows_hint
+	end
+
+	local hint = install_hint(tool)
+	-- En Linux con apt/dnf/zypper, brew sirve para lo que la distro no empaqueta
+	if not hint and tool.pkg.brew and has("brew") then
+		hint = "brew install " .. tool.pkg.brew
+	end
+	return hint or tool.url
+end
+
+local function check_latex()
+	health.start("LaTeX (opcional)")
+
+	for _, tool in ipairs(LATEX_TOOLS) do
+		if has(tool.cmd) then
+			health.ok(("%s — %s"):format(tool.cmd, tool.why))
+		else
+			health.warn(("%s no encontrado — %s"):format(tool.cmd, tool.why), {
+				latex_advice(tool),
+				"Opcional: solo hace falta si trabajas con LaTeX",
+			})
+		end
+	end
+end
+
+-- ---------------------------------------------------------------------------
 -- Rust
 -- ---------------------------------------------------------------------------
 
@@ -567,6 +626,7 @@ function M.check()
 	check_tools()
 	check_tree_sitter()
 	check_db_clients()
+	check_latex()
 	check_rust()
 	check_clipboard()
 	check_config()

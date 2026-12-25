@@ -247,6 +247,18 @@ vim.g.lazarobox_transparent = true
 
 ---
 
+## 📐 LaTeX and Mermaid
+
+- **LaTeX**: full `.tex` documents with VimTeX, compiled by `tectonic`, with `texlab` for completion.
+  Buffer-local maps live under `\l` (`\ll` compile, `\lv` view, `\le` errors, `\lw` compile on save).
+- **Markdown**: formulas and `mermaid` blocks render inline in Kitty, WezTerm or Ghostty.
+- **Mermaid files**: `K` previews a `.mmd` / `.mermaid` buffer.
+
+All of it is optional: run `:checkhealth lazarobox` to see what is missing.
+Full key list and Okular inverse search setup: [ATAJOS_EJECUTAR_CODIGO.md](ATAJOS_EJECUTAR_CODIGO.md).
+
+---
+
 ## 🧩 Ecosystem
 
 LazaroBox is designed as part of a cohesive terminal experience.

@@ -25,9 +25,11 @@ return {
 	},
 	ft = { "markdown", "codecompanion" },
 	keys = {
-		{ "<leader>mr", toggle_reading_mode, ft = "markdown", desc = "Markdown: Toggle reading mode" },
+		{ "<leader>mr", toggle_reading_mode, ft = "markdown", desc = "Markdown: alternar modo lectura" },
 	},
 	opts = {
+		-- snacks.image already renders formulas as images
+		latex = { enabled = false },
 		pipe_table = {
 			preset = "round",
 			style = "full",

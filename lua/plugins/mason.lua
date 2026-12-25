@@ -30,6 +30,7 @@ return {
 					"jdtls", -- Java
 					"astro-language-server", -- astro
 					"tailwindcss-language-server", -- Tailwind CSS
+					"texlab", -- LaTeX
 
 					-- Formatters
 					"biome", -- JS/TS/JSON

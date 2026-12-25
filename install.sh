@@ -264,6 +264,7 @@ install_deps() {
 	[[ "$PLATFORM" == "wsl" ]] && install_win32yank
 	install_tree_sitter_cli
 	install_mermaid_cli
+	install_tectonic
 }
 
 # `sudo` solo si no somos root; asi el script tambien funciona en contenedores.
@@ -461,6 +462,32 @@ install_mermaid_cli() {
 			as_root npm install -g @mermaid-js/mermaid-cli >/dev/null 2>&1 ||
 			warn "No he podido instalar mermaid-cli; hazlo a mano con: npm i -g @mermaid-js/mermaid-cli"
 		has mmdc && ok "mermaid-cli instalado"
+	fi
+}
+
+# LaTeX es opcional. tectonic solo esta empaquetado en Arch y Homebrew; en el
+# resto de distros se usa brew si esta disponible. El LSP (texlab) lo instala
+# Mason al abrir Neovim.
+install_tectonic() {
+	if has tectonic; then
+		skip "tectonic ya presente"
+		return
+	fi
+	if [[ "$PKG_MANAGER" != "pacman" ]] && ! has brew; then
+		warn "tectonic (LaTeX, opcional): instalalo desde https://tectonic-typesetting.github.io/book/latest/installation/"
+		return
+	fi
+	if confirm "Instalar tectonic para compilar LaTeX (opcional)?"; then
+		if [[ "$PKG_MANAGER" == "pacman" ]]; then
+			as_root pacman -S --needed --noconfirm tectonic >/dev/null 2>&1 || true
+		else
+			brew install tectonic >/dev/null 2>&1 || true
+		fi
+		if has tectonic; then
+			ok "tectonic instalado"
+		else
+			warn "No he podido instalar tectonic; LaTeX quedara sin compilador"
+		fi
 	fi
 }
 
@@ -751,6 +778,7 @@ summary() {
 	done
 	has magick || has convert || missing+=("imagemagick")
 	has mmdc || missing+=("mmdc")
+	has tectonic || missing+=("tectonic")
 
 	if [[ ${#missing[@]} -eq 0 ]]; then
 		ok "Todas las herramientas externas presentes"

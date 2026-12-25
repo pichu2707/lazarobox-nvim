@@ -297,6 +297,7 @@ function Install-Dependencies {
 
     Install-TreeSitterCli
     Install-MermaidCli
+    Install-Tectonic
 }
 
 # Version del CLI de tree-sitter en PATH, o $null si no esta o no se entiende.
@@ -352,6 +353,26 @@ function Install-MermaidCli {
         npm install -g @mermaid-js/mermaid-cli 2>$null | Out-Null
         if (Test-Command mmdc) { Write-Ok 'mermaid-cli instalado' }
         else { Write-Warn 'No he podido instalar mermaid-cli' }
+    }
+}
+
+# LaTeX es opcional. winget no publica tectonic; Scoop si. El LSP (texlab) lo
+# instala Mason al abrir Neovim.
+function Install-Tectonic {
+    if (Test-Command tectonic) {
+        Write-Skip 'tectonic ya presente'
+        return
+    }
+    if (-not (Test-Command scoop)) {
+        Write-Warn 'tectonic (LaTeX, opcional): https://tectonic-typesetting.github.io/book/latest/installation/'
+        return
+    }
+    if (Confirm-Action 'Instalar tectonic para compilar LaTeX (opcional)?') {
+        # Con ErrorActionPreference Stop, un fallo de scoop abortaria todo
+        try { scoop install tectonic 2>$null | Out-Null }
+        catch { Write-Warn "scoop ha fallado: $($_.Exception.Message)" }
+        if (Test-Command tectonic) { Write-Ok 'tectonic instalado' }
+        else { Write-Warn 'No he podido instalar tectonic' }
     }
 }
 
@@ -471,7 +492,7 @@ function Write-Summary {
     }
 
     $missing = @()
-    foreach ($tool in @('git', 'rg', 'fd', 'node', 'npm', 'magick', 'mmdc')) {
+    foreach ($tool in @('git', 'rg', 'fd', 'node', 'npm', 'magick', 'mmdc', 'tectonic')) {
         if (-not (Test-Command $tool)) { $missing += $tool }
     }
     if ($missing.Count -eq 0) {

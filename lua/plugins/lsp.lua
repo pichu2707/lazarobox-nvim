@@ -94,6 +94,11 @@ return {
 			end,
 		})
 
+		-- LaTeX: VimTeX se encarga de compilar, texlab no debe hacerlo al guardar
+		vim.lsp.config("texlab", {
+			settings = { texlab = { build = { onSave = false } } },
+		})
+
 		-- jdtls se inicia desde lua/plugins/jdtls.lua (no habilitar aquí)
 		vim.lsp.enable({
 			"ts_ls",
@@ -105,6 +110,7 @@ return {
 			"astro",
 			"sqlls",
 			"markdown_oxide",
+			"texlab",
 		})
 
 		-- Keymaps de imports por servidor
@@ -125,18 +131,18 @@ return {
 					map("<leader>lh", function()
 						local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf })
 						vim.lsp.inlay_hint.enable(not enabled, { bufnr = args.buf })
-					end, "LSP: toggle inlay hints")
+					end, "LSP: mostrar u ocultar pistas de tipos")
 				end
 
 				if client.name == "ts_ls" then
-					map("<leader>ci", source_action("source.addMissingImports.ts"), "TS: add missing imports")
-					map("<leader>cO", source_action("source.organizeImports.ts"), "TS: organize imports")
-					map("<leader>cu", source_action("source.removeUnused.ts"), "TS: remove unused")
+					map("<leader>ci", source_action("source.addMissingImports.ts"), "TypeScript: añadir imports que faltan")
+					map("<leader>cO", source_action("source.organizeImports.ts"), "TypeScript: ordenar imports")
+					map("<leader>cu", source_action("source.removeUnused.ts"), "TypeScript: quitar lo que no se usa")
 				elseif client.name == "ruff" then
 					-- basedpyright se queda con el hover
 					client.server_capabilities.hoverProvider = false
-					map("<leader>cO", source_action("source.organizeImports.ruff"), "Python: organize imports (ruff)")
-					map("<leader>cx", source_action("source.fixAll.ruff"), "Python: ruff fix all")
+					map("<leader>cO", source_action("source.organizeImports.ruff"), "Python: ordenar imports (ruff)")
+					map("<leader>cx", source_action("source.fixAll.ruff"), "Python: corregir todo con ruff")
 				end
 			end,
 		})
