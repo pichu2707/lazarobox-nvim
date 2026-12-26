@@ -104,6 +104,7 @@ return {
 			"ts_ls",
 			"emmet_language_server",
 			"cssls",
+			"tailwindcss",
 			"html",
 			"basedpyright",
 			"ruff",
